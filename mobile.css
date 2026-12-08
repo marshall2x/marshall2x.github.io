@@ -34,9 +34,9 @@
   .stats span { padding: 6px 4px; text-align: center; font-size: 16px; line-height: 1.2; }
   .stats b { display: block; margin: 0; font-size: 26px; }
 
-  /* big banners: the clip in its own wide frame, the words and buttons below it */
+  /* big banners (the top one too): the clip in a lit frame, the words and buttons below it */
   .hero, .hero.show { height: auto; min-height: 0; background: none; }
-  .hero:not(.show) { padding-top: var(--top, 120px); }
+  .hero:not(.show) { margin-top: calc(var(--top, 120px) + 4px); }
   .hero .stage { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
   .hero > .shade { display: none; }
   .hero .in, .hero.show .in { position: relative; left: auto; bottom: auto; max-width: none; padding: 10px 16px 14px; text-align: center; }
@@ -46,7 +46,7 @@
   .hero p { margin: 0 auto 12px; font-size: 18px; }
   .hero .acts { flex-direction: column; align-items: stretch; gap: 10px; max-width: 420px; margin: 0 auto; }
   .hero .acts .btn { justify-content: center; }
-  .hero.show { margin: 0 12px 18px; border: 1px solid rgba(80,170,255,.45); background: rgba(5,16,36,.75); box-shadow: 0 0 16px rgba(40,130,255,.35); }
+  .hero, .hero.show { margin-left: 12px; margin-right: 12px; margin-bottom: 18px; border: 1px solid rgba(80,170,255,.45); background: rgba(5,16,36,.75); box-shadow: 0 0 16px rgba(40,130,255,.35); }
   .after { margin-top: 0; }
 
   /* covers: two (or more) across, going downward */
