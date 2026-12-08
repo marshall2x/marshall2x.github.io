@@ -1,0 +1,58 @@
+/* profile picture and frame (see avatar.js) */
+.pfp { position: relative; display: inline-block; flex: none; line-height: 0; }
+.pfp .face { position: absolute; overflow: hidden; border-radius: 50%; isolation: isolate; background: #111; }
+.pfp .face.square { inset: 0; border-radius: 8px; }
+.pfp .face img { position: absolute; width: 100%; height: auto; max-width: none; max-height: none; }
+.pfp .face img.wide { width: auto; height: 100%; }
+.pfp .face i { position: absolute; inset: 0; background: conic-gradient(from 200deg, #7b5cff, #ff6b4a, #e8b86a, #7b5cff); }
+.pfp .ring { position: absolute; inset: 0; pointer-events: none; }
+.pfp .ring > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* movement: the frame breathes and glows, light sweeps across the metal, the gems twinkle */
+.pfp.fx .ring { animation: pfp-breathe 3.2s ease-in-out infinite; }
+.pfp.fx .ring > img { animation: pfp-glow 2.4s ease-in-out infinite; }
+.pfp .shine { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.85) 50%, transparent 60%) no-repeat; background-size: 300% 100%; mix-blend-mode: overlay; animation: pfp-shine 3.6s linear infinite; }
+.pfp .spark { position: absolute; width: 16%; aspect-ratio: 1; margin: -8% 0 0 -8%; opacity: 0; background: radial-gradient(circle, #fff 0 8%, rgba(190,230,255,.7) 14%, transparent 34%), linear-gradient(0deg, transparent 47%, #fff 50%, transparent 53%), linear-gradient(90deg, transparent 47%, #fff 50%, transparent 53%); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); mask-image: radial-gradient(circle, #000 20%, transparent 70%); animation: pfp-spark 2.8s ease-in-out infinite; }
+@keyframes pfp-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.5%) scale(1.035); } }
+@keyframes pfp-glow { 0%, 100% { filter: drop-shadow(0 0 1px rgba(60,190,255,.35)) brightness(1); } 50% { filter: drop-shadow(0 0 6px rgba(60,190,255,.95)) brightness(1.13); } }
+@keyframes pfp-shine { 0% { background-position: 150% 0; } 55%, 100% { background-position: -50% 0; } }
+@keyframes pfp-spark { 0%, 55%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 75% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+
+/* name plate */
+.plate { display: inline-block; line-height: 0; min-width: 0; filter: drop-shadow(0 0 5px rgba(90,170,255,.45)); }
+.plate svg { height: auto; max-width: 44vw; overflow: visible; }
+.plainname { white-space: nowrap; }
+
+/* system notification before a download */
+.notice { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(0,4,12,.78); backdrop-filter: blur(3px); animation: n-fade .2s both; }
+.nwin { position: relative; width: min(640px, 100%); padding: 38px 34px 34px; text-align: center; color: #dff3ff; font-family: "TH Sarabun", "Segoe UI", sans-serif; font-size: 24px; line-height: 1.45;
+  border: 1px solid rgba(110,205,255,.65); background: repeating-linear-gradient(0deg, rgba(120,200,255,.045) 0 1px, transparent 1px 4px), radial-gradient(ellipse at 50% 0, rgba(30,90,170,.55), transparent 70%), rgba(4,12,26,.97);
+  box-shadow: 0 0 36px rgba(50,150,255,.55), inset 0 0 40px rgba(40,130,255,.25); animation: n-open .45s cubic-bezier(.2,.8,.2,1) both; }
+.nwin::before, .nwin::after { content: ""; position: absolute; left: -10px; right: -10px; height: 5px; background: linear-gradient(90deg, #1b6fd0, #bff0ff 20%, #4fc3ff 50%, #bff0ff 80%, #1b6fd0); box-shadow: 0 0 16px 3px rgba(80,190,255,.85); }
+.nwin::before { top: -3px; } .nwin::after { bottom: -3px; }
+.nhead { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 26px; font-family: "Segoe UI", "TH Sarabun", sans-serif; text-shadow: 0 0 12px #4fc3ff; }
+.nmark, .ntitle { border: 2px solid rgba(190,235,255,.9); box-shadow: 0 0 12px rgba(80,190,255,.75), inset 0 0 12px rgba(80,190,255,.45); }
+.nmark { width: 48px; height: 48px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; }
+.ntitle { padding: 6px 26px; font-size: 27px; font-weight: 700; letter-spacing: .1em; overflow-wrap: anywhere; }
+.ntext { white-space: pre-line; overflow-wrap: anywhere; max-height: 46vh; overflow-x: hidden; overflow-y: auto; text-shadow: 0 0 8px rgba(80,190,255,.7); }
+.ntext b { color: #fff; text-shadow: 0 0 10px #4fc3ff, 0 0 20px #4fc3ff; }
+.nacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 28px; }
+.nbtn { min-width: 160px; padding: 6px 22px; font: inherit; cursor: pointer; text-decoration: none; color: #bfe6ff; border: 1px solid rgba(110,205,255,.7); background: linear-gradient(180deg, rgba(14,44,86,.9), rgba(3,12,28,.95)); box-shadow: inset 0 0 12px rgba(40,140,255,.35); }
+.nbtn.yes { color: #fff; border-color: #b8f0ff; box-shadow: inset 0 0 22px rgba(70,190,255,.8), 0 0 14px rgba(70,190,255,.7); }
+.nbtn:hover, .nbtn:focus-visible { filter: brightness(1.3); outline: 1px solid #dff7ff; outline-offset: 2px; }
+@keyframes n-fade { from { opacity: 0; } }
+@keyframes n-open { 0% { transform: scale(.2, .01); } 45% { transform: scale(1, .02); } 100% { transform: scale(1, 1); } }
+
+/* glowing "system window" edge around a cover: it sits in its own margin, never on the picture */
+@property --gturn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.gframe { position: relative; padding: var(--gpad, 0px); }
+.gframe.on { --g: var(--glow-color, #4fc3ff); --s: var(--glow-strength, 1);
+  background: linear-gradient(var(--g), var(--g)) left top / 18px 3px, linear-gradient(var(--g), var(--g)) left top / 3px 18px,
+    linear-gradient(var(--g), var(--g)) right top / 18px 3px, linear-gradient(var(--g), var(--g)) right top / 3px 18px,
+    linear-gradient(var(--g), var(--g)) left bottom / 18px 3px, linear-gradient(var(--g), var(--g)) left bottom / 3px 18px,
+    linear-gradient(var(--g), var(--g)) right bottom / 18px 3px, linear-gradient(var(--g), var(--g)) right bottom / 3px 18px;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 calc(14px * var(--s)) color-mix(in srgb, var(--g) 75%, transparent), inset 0 0 calc(10px * var(--s)) color-mix(in srgb, var(--g) 55%, transparent); }
+.gframe.on::before { content: ""; position: absolute; inset: 0; padding: 1.5px; pointer-events: none; background: color-mix(in srgb, var(--g) 55%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.gframe.on.run::before { background: conic-gradient(from var(--gturn), color-mix(in srgb, var(--g) 40%, transparent) 0 55%, var(--g) 70%, #fff 76%, var(--g) 82%, color-mix(in srgb, var(--g) 40%, transparent) 96%); animation: g-turn 3.4s linear infinite; }
+@keyframes g-turn { to { --gturn: 360deg; } }

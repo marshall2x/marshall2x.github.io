@@ -1,0 +1,610 @@
+window.SITE_DATA = {
+ "site": {
+  "name": "MARSHALL2X",
+  "logo": "media/profile-mxey55is.gif",
+  "accent": "#080808",
+  "background": "",
+  "bgm": "",
+  "bgmVolume": 30,
+  "featured": "sample-1",
+  "footer": "ผลงานแปลไทยโดยแฟนเกม ทำขึ้นเพื่อให้คนไทยเล่นเกมได้เข้าใจ ไม่ได้เกี่ยวข้องกับผู้พัฒนาหรือผู้จัดจำหน่ายเกม\nชื่อเกมและภาพประกอบเป็นของเจ้าของลิขสิทธิ์ โปรดซื้อเกมแท้",
+  "links": [
+   {
+    "label": "Facebook",
+    "url": "https://www.facebook.com/groups/1229416909010391"
+   }
+  ],
+  "tabs": [],
+  "showcase": [
+   "sample-3"
+  ],
+  "logoSize": 120,
+  "frame": "media/frame-rank-mxf0a176.webp",
+  "frameHole": {
+   "x": 0.5,
+   "y": 0.4776,
+   "d": 0.375,
+   "r": 1.278
+  },
+  "logoView": {
+   "zoom": 190,
+   "x": 0,
+   "y": 28
+  },
+  "plate": {
+   "size": 87,
+   "speed": 9,
+   "text": "MARSHALL2X - TRANSLATOR"
+  },
+  "npc": {
+   "name": "ผู้ช่วยนำทาง ( ฮันเตอร์ชา )",
+   "text": "สวัสดีค่ะ! ยินดีต้อนรับสู่คลังแปลภาษาไทยของ [Marshall2x]\n\nเลือกเกมที่สนใจ แล้วกด [ดาวน์โหลดแปลไทย] ได้เลยค่ะ\n\nรบกวนอย่านำผลงานของฉันไปแจกต่อโดยไม่ให้เครดิตนะคะ",
+   "size": 94
+  }
+ },
+ "categories": [
+  "แอ็กชัน",
+  "ต่อสู้",
+  "RPG",
+  "วิชวลโนเวล"
+ ],
+ "games": [
+  {
+   "id": "game-mxevlkgb",
+   "title": "FAIRY TAIL ( 77% )",
+   "categories": [],
+   "status": "กำลังแปล",
+   "progress": 77,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [],
+   "cover": "media/fairy-tail-cover-mxevmbfj.jpg",
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "banner": "media/ogp002-mxevniqi.jpg",
+   "music": "media/Fairy-tail-Theme-song-mxevuunr.mp3",
+   "musicClip": {
+    "start": 1.7,
+    "end": 0
+   },
+   "steamAppId": "https://store.steampowered.com/app/1233260/FAIRY_TAIL/"
+  },
+  {
+   "id": "game-mxeo9lde",
+   "title": "Sword Art Online: Unleash Blading v1.7.0 ภาษาไทย ",
+   "categories": [
+    "ต่อสู้",
+    "วิชวลโนเวล",
+    "RPG"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [],
+   "cover": "media/SAO_UB_Shutdown_Feature-mxeoer13.webp",
+   "logo": "media/logo_ab_en-mxeofadd.png",
+   "banner": "media/0x1900-000000-80-0-0-mxf2l127.jpg",
+   "view": {
+    "zoom": 105,
+    "x": 2,
+    "y": 2
+   },
+   "logoSize": 300,
+   "platformSize": 100,
+   "platform": "media/Android_logo_-2015-2019-svg-mxeplauu.webp",
+   "music": "media/Lyrics-AMV-Sword-Art-Online-Alicization--mxer5a2m.mp3",
+   "musicClip": {
+    "start": 225.1,
+    "end": 0
+   }
+  },
+  {
+   "id": "game-mxemafax",
+   "title": "MY HERO ACADEMIA: All’s Justice ภาษาไทย",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "https://www.nexusmods.com/myheroacademiaallsjustice/mods/27",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/1003068736-mxemco6p.jpg",
+    "media/1003067833-mxemcodl.jpg",
+    "media/1003068729-mxemco5c.jpg",
+    "media/1003068730-mxemco7q.jpg",
+    "media/1003068731-mxemco97.jpg",
+    "media/1003067835-mxemcobb.jpg",
+    "media/1003067834-mxemcoch.jpg"
+   ],
+   "cover": "media/images-10-mxemaist.jpg",
+   "banner": "media/c20176f06e78052c7cdc9964c1e4f4c4b8394ae5-mxemalhs.avif",
+   "steamAppId": "https://store.steampowered.com/app/2362050/MY_HERO_ACADEMIA_Alls_Justice/",
+   "view": {
+    "zoom": 100,
+    "x": 0,
+    "y": 0
+   },
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "platformSize": 100,
+   "music": "media/My-Hero-Academia_-Final-Season-Opening-F-mxeq7qbd.mp3",
+   "musicClip": {
+    "start": 44.5,
+    "end": 0
+   },
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "game-mxem3k5g",
+   "title": "One Piece Burning Blood ภาษาไทย",
+   "categories": [
+    "ต่อสู้",
+    "แอ็กชัน"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย ( MediaFire )",
+     "url": "https://www.mediafire.com/file/i3qquoreo1ite74/OnePieceBurningBloodThaiInstaller.exe/file",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/1003070047-mxem5goi.jpg",
+    "media/1003070067-mxem5g50.jpg",
+    "media/1003070056-mxem5g6o.jpg",
+    "media/1003070053-mxem5ga9.jpg",
+    "media/1003070054-mxem5gc0.jpg",
+    "media/1003070055-mxem5ge1.jpg",
+    "media/1003070052-mxem5gfs.jpg",
+    "media/1003070057-mxem5g8f.jpg",
+    "media/1003070050-mxem5gjz.jpg",
+    "media/1003070048-mxem5ghe.jpg",
+    "media/1003070051-mxem5gli.png"
+   ],
+   "cover": "media/images-9-mxem47mb.jpg",
+   "steamAppId": "https://store.steampowered.com/app/425220/One_Piece_Burning_Blood/",
+   "banner": "media/capsule_616x353-3-mxem52m3.jpg",
+   "translator": "Marshall2x",
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepiwk4.webp",
+   "music": "media/One-Piece-Opening-15-WE-GO-HD-mxer0a3g.mp3",
+   "musicClip": {
+    "start": 87.8,
+    "end": 0
+   },
+   "baseDownloads": 71,
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "game-mxely4uz",
+   "title": "JoJo's Bizarre Adventure: All-Star Battle R ภาษาไทย",
+   "categories": [
+    "ต่อสู้",
+    "แอ็กชัน"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "https://www.nexusmods.com/jojosbizarreadventureallstarbattler/mods/1622",
+     "size": "76.8"
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/1003165396-mxem0z95.jpg",
+    "media/1003165394-mxem0zbg.jpg",
+    "media/1003165395-mxem0zc3.jpg",
+    "media/1003165392-mxem0zcj.jpg",
+    "media/1003165393-mxem0zdb.jpg"
+   ],
+   "cover": "media/ppzendU4CtnBu8bGKNV1Dt6x-mxely8bk.avif",
+   "steamAppId": "https://store.steampowered.com/app/1372110/JoJos_Bizarre_Adventure_AllStar_Battle_R/",
+   "banner": "media/capsule_616x353-2-mxem081s.jpg",
+   "view": {
+    "zoom": 106,
+    "x": 1,
+    "y": -11
+   },
+   "translator": "Marshall2x",
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "video": "",
+   "music": "media/il-vento-d-oro-mxeq0bbr.mp3",
+   "musicClip": {
+    "start": 2.1,
+    "end": 0
+   },
+   "baseDownloads": 213,
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "game-mxelq8zl",
+   "title": "NARUTO SHIPPUDEN: Ultimate Ninja STORM Revolution ภาษาไทย",
+   "categories": [],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "https://www.mediafire.com/file/b6ru015407sjg1j/NarutoStormThaiInstaller.exe/file",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/1003069711-mxelsuz1.jpg",
+    "media/1003069718-mxelsuyk.jpg",
+    "media/1003069708-mxelsv0m.jpg"
+   ],
+   "cover": "media/MV5BZmY1OTg1ZWQtMTNmNS00NTZkLTkwYzYtNjYx-mxelr8ue.jpg",
+   "banner": "media/272510-mxeqr4gf.webp",
+   "view": {
+    "zoom": 104,
+    "x": -1,
+    "y": -1
+   },
+   "steamAppId": "https://store.steampowered.com/app/272510/NARUTO_SHIPPUDEN_Ultimate_Ninja_STORM_Revolution/",
+   "translator": "Marshall2x",
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "music": "media/Naruto-Shippuden---Opening-17-_-Wind-mxeqn5fg.mp3",
+   "musicClip": {
+    "start": 0.4,
+    "end": 0
+   },
+   "baseDownloads": 1502,
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "game-mxelh0jf",
+   "title": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 3 Full Burst HD ภาษาไทย",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "https://www.mediafire.com/file/b6ru015407sjg1j/NarutoStormThaiInstaller.exe/file",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/1003069177-mxelmnir.jpg",
+    "media/1003069718-mxelmuqt.jpg",
+    "media/1003069183-mxelmnes.jpg",
+    "media/1003069708-mxelmn9d.jpg",
+    "media/1003069193-mxelmn8h.jpg",
+    "media/1003069189-mxelmnaw.jpg",
+    "media/1003069186-mxelmncc.jpg",
+    "media/1003069188-mxelmndy.jpg",
+    "media/1003069191-mxelmnbn.jpg",
+    "media/1003069187-mxelmndc.jpg",
+    "media/1003069185-mxelmnfx.jpg",
+    "media/1003069181-mxelmngr.jpg",
+    "media/1003069182-mxelmnhx.jpg",
+    "media/1003069180-mxelmnjj.jpg"
+   ],
+   "cover": "media/MV5BMzAyZTUzOTctYmY2NC00NGY5LWJkYjgtZGIx-mxelhhyx.jpg",
+   "banner": "media/capsule_616x353-1-mxeljcry.jpg",
+   "steamAppId": "https://store.steampowered.com/app/234670/NARUTO_SHIPPUDEN_Ultimate_Ninja_STORM_3_Full_Burst_HD/",
+   "translator": "Marshall2x",
+   "view": {
+    "zoom": 105,
+    "x": 0,
+    "y": 0
+   },
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "music": "media/Naruto-Shippuden-Op_-Opening-16-4k-60-FS-mxeqku5k.mp3",
+   "musicClip": {
+    "start": 46,
+    "end": 0
+   },
+   "baseDownloads": 2288,
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "game-mxehzfcy",
+   "title": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 2 ภาษาไทย",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-08",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย ( MediaFire )",
+     "url": "https://www.mediafire.com/file/b6ru015407sjg1j/NarutoStormThaiInstaller.exe/file",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/1003067746-mxei49x4.jpg",
+    "media/1003067741-mxei49yu.jpg",
+    "media/1003067742-mxei49y9.jpg",
+    "media/1003067749-mxei49wq.jpg"
+   ],
+   "cover": "media/MV5BMWMwMjMyZWYtZTJkOC00MzM0LTg3OGQtZmY3-mxei3ll7.jpg",
+   "banner": "media/f0efc59c532fc242017ee12e9b691cf13e19e834-mxei3oz5.avif",
+   "steamAppId": "https://store.steampowered.com/app/543870/NARUTO_SHIPPUDEN_Ultimate_Ninja_STORM_2/",
+   "translator": "Marshall2x",
+   "view": {
+    "zoom": 100,
+    "x": 0,
+    "y": 0
+   },
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "music": "media/Naruto-Shippuden-Opening-6-_-Sign-by-FLO-mxeqhn0l.mp3",
+   "musicClip": {
+    "start": 47.9,
+    "end": 0
+   },
+   "baseDownloads": 883,
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "sample-1",
+   "title": "Attack on Titan 2 / A.O.T. FINAL BATTLE (80%)",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้"
+   ],
+   "status": "กำลังแปล",
+   "progress": 80,
+   "updated": "2026-12-01",
+   "version": "1.2",
+   "gameVersion": "1.05",
+   "translator": "Marshall2x",
+   "desc": "เว็บไซต์ จัดทำขึ้นมาเพื่อเผยแพร่ผลงาน แปลภาษาไทย - Marshall2x \nมีแนวคิดสนับสนุนให้บริษัทเกมหันมาเพิ่มซับไทยมากขึ้น โดยขัดเกลาภาษาอย่างละเอียด\nไม่สนับสนุน การทำไฟล์เกมผิดลิขสิทธิ์ทุกรูปแบบเพื่อมาใช้งานมอดภาษาไทย หรือ การแอบขโมยผลงานเพื่อหวังผลกำไรส่วนตัว\n",
+   "howto": "1. ดาวโหลด เครึ่องมือ AOT TOOL\n2. เปิดโปรแกรม เลือกโฟลเดอร์ดาวโหลด จาก Steam\n3. ติดติ้งเปิดเกมส์เลย",
+   "files": [],
+   "baseDownloads": null,
+   "shots": [],
+   "cover": "media/MV5BMTY4NzZlMGMtODY0NS00MWFiLThlZjUtZDNj-mxeg5854.jpg",
+   "video": "media/Attack-on-Titan-2--Final-Battle---Featur-mxep1kc8.mp4",
+   "logo": "media/Attack-on-Titan-2-Final-Battle-Logo-mxefl0yj.png",
+   "steamAppId": "https://store.steampowered.com/app/449800/Attack_on_Titan_AOT_Wings_of_Freedom/",
+   "view": {
+    "zoom": 102,
+    "x": 0,
+    "y": 0
+   },
+   "logoSize": 175,
+   "banner": "media/visual-img-mxeg5me6.jpg",
+   "previews": [],
+   "videoClip": {
+    "start": 5.6,
+    "end": 188.4
+   },
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp"
+  },
+  {
+   "id": "sample-2",
+   "title": "Attack on Titan / A.O.T. Wings of Freedom ภาษาไทย",
+   "categories": [
+    "ต่อสู้",
+    "แอ็กชัน"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-11-20",
+   "desc": "รายการตัวอย่าง",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย ( MediaFire )",
+     "url": "https://www.mediafire.com/file/7goqjo4clcepstb/AoT_WingsOfFreedom_Thai_Installer.exe/file",
+     "size": "80.21 MB"
+    }
+   ],
+   "baseDownloads": 342,
+   "shots": [],
+   "previews": [
+    "media/1003165509-mxegdpbr.jpg",
+    "media/1003165529-mxegdp94.jpg",
+    "media/1003165525-mxegdp9b.jpg",
+    "media/1003165526-mxegdp9m.jpg",
+    "media/1003165527-mxegdp9s.jpg",
+    "media/1003165522-mxegdp9z.jpg",
+    "media/1003165523-mxegdpa6.jpg",
+    "media/1003165524-mxegdpad.jpg",
+    "media/1003165519-mxegdpak.jpg",
+    "media/1003165520-mxegdpar.jpg",
+    "media/1003165521-mxegdpay.jpg",
+    "media/1003165515-mxegdpb5.jpg",
+    "media/1003165516-mxegdpbc.jpg",
+    "media/1003165513-mxegdpbk.jpg"
+   ],
+   "cover": "media/06e9409333f9537245c142a3e75db7fd-mxegbt9h.png",
+   "banner": "media/header-mxegcadu.jpg",
+   "view": {
+    "zoom": 100,
+    "x": 0,
+    "y": 0
+   },
+   "video": "",
+   "steamAppId": "https://store.steampowered.com/app/449800/Attack_on_Titan_AOT_Wings_of_Freedom/",
+   "version": "1.01",
+   "gameVersion": "",
+   "translator": "Marshall2x",
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "music": "media/Attack-on-Titan-Season-2---Official-Open-mxeq4b07.mp3",
+   "musicClip": {
+    "start": 63.4,
+    "end": 0
+   }
+  },
+  {
+   "id": "sample-3",
+   "title": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2 ภาษาไทย",
+   "categories": [
+    "ต่อสู้",
+    "แอ็กชัน"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-05",
+   "desc": "",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย ( Nexus Mod )",
+     "url": "https://www.nexusmods.com/demonslayerkimetsunoyaibathehinokamichronicles2/mods/120",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/120-1793700275-1181972174-mxegszhu.webp",
+    "media/120-1793700278-932245599-mxegt46g.webp",
+    "media/120-1793640149-542792682-mxegt81k.webp",
+    "media/120-1793640121-1240480957-mxegt81u.webp",
+    "media/120-1793640109-1979759889-mxegt822.webp",
+    "media/120-1793640093-905243824-mxegt828.webp"
+   ],
+   "cover": "media/0e5cfd44d28684cc12f2abc131f309a93a2165fd-mxegosym.avif",
+   "banner": "media/capsule_616x353-mxegp9np.jpg",
+   "steamAppId": "https://store.steampowered.com/app/2928600/Demon_Slayer_Kimetsu_no_Yaiba_The_Hinokami_Chronicles_2/",
+   "version": "1.10",
+   "translator": "Marshall2x",
+   "video": "media/Demon-Slayer--Kimetsu-no-Yaiba--The-Hino-mxep7hr1.mp4",
+   "view": {
+    "zoom": 112,
+    "x": -1,
+    "y": 3
+   },
+   "logoSize": 140,
+   "logo": "media/logo-mxep9hfx.png",
+   "videoClip": {
+    "start": 5.1,
+    "end": 93.8
+   },
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "baseDownloads": 2213,
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "sample-4",
+   "title": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles ภาษาไทย",
+   "categories": [
+    "ต่อสู้",
+    "แอ็กชัน"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-10-15",
+   "desc": "รายการตัวอย่าง",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย ( Nexus Mod )",
+     "url": "https://www.nexusmods.com/demonslayerthehinokamichronicles/mods/50",
+     "size": "12 MB"
+    }
+   ],
+   "baseDownloads": 1118,
+   "shots": [],
+   "previews": [
+    "media/1003165160-mxeh46ap.jpg",
+    "media/1003165162-mxeh4670.png",
+    "media/1003165164-mxeh465k.png",
+    "media/1003165163-mxeh463l.png"
+   ],
+   "cover": "media/2ZfAUG5CTXdM34S1OhmMW1zF-mxegz49w.webp",
+   "banner": "media/PXDZL5F1WRpHExo2wsPq5tFz-mxegz7fh.webp",
+   "steamAppId": "https://store.steampowered.com/app/1490890/Demon_Slayer_Kimetsu_no_Yaiba_The_Hinokami_Chronicles/",
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "music": "media/Demon-Slayer-_-OP-_-_Gurenge_-by-LiSA-HD-mxeq25gf.mp3",
+   "musicClip": {
+    "start": 60,
+    "end": 0
+   },
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  },
+  {
+   "id": "sample-5",
+   "title": "NARUTO: Ultimate Ninja STORM ภาษาไทย ",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-09-30",
+   "desc": "",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย ( MediaFire )",
+     "url": "https://www.mediafire.com/file/b6ru015407sjg1j/NarutoStormThaiInstaller.exe/file",
+     "size": "119.09"
+    }
+   ],
+   "shots": [],
+   "previews": [
+    "media/1003165175-mxehbzyt.jpg",
+    "media/1003067739-mxehw37c.jpg",
+    "media/1003067740-mxehw36x.jpg",
+    "media/1003067738-mxehw37p.jpg",
+    "media/1003067749-mxei5eim.jpg"
+   ],
+   "cover": "media/MV5BNzg5OTZhZjUtMmEwOC00ZGI1LTljOTgtNDMz-mxehanq2.jpg",
+   "banner": "media/images-6-mxehaqv6.jpg",
+   "steamAppId": "https://store.steampowered.com/app/495140/NARUTO_Ultimate_Ninja_STORM/",
+   "view": {
+    "zoom": 100,
+    "x": 0,
+    "y": 0
+   },
+   "translator": "Marshall2x",
+   "platformSize": 100,
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "music": "media/Naruto---Opening-4-v2-HD---60-fps-mxequvgw.mp3",
+   "musicClip": {
+    "start": 7.8,
+    "end": 0
+   },
+   "baseDownloads": 662,
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+  }
+ ]
+};

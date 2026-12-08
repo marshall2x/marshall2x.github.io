@@ -1,0 +1,25 @@
+/* guide character and her speech window (see npc.js) */
+#npc { --h: min(calc(430px * var(--npc, 1)), calc(62vh * var(--npc, 1))); position: fixed; right: 18px; bottom: 0; z-index: 30; display: flex; align-items: flex-end; gap: 0; pointer-events: none; font-family: "TH Sarabun", "Segoe UI", sans-serif; animation: npc-in .6s cubic-bezier(.2,.8,.2,1) both; }
+#npc .who { position: relative; height: var(--h); width: calc(var(--h) * 556 / 880); }
+#npc .figure { position: absolute; inset: 0; transform-origin: 50% 100%; animation: npc-breathe 3.6s ease-in-out infinite; filter: drop-shadow(0 0 3px rgba(150,220,255,.8)) drop-shadow(0 0 18px rgba(50,140,255,.55)); }
+#npc .figure img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#npc .mouth-half, #npc .mouth-open, #npc .blink { opacity: 0; }
+#npc[data-mouth="half"] .mouth-half, #npc[data-mouth="open"] .mouth-open, #npc.blink .blink { opacity: 1; }
+#npc small { position: absolute; right: 6px; bottom: 3px; font-size: 13px; color: rgba(210,240,255,.65); text-shadow: 0 0 4px #000; }
+#npc .ntalk { position: relative; pointer-events: auto; cursor: pointer; width: min(360px, 52vw); margin: 0 -14px calc(var(--h) * .2) 0; z-index: 1; padding: 30px 20px 18px; color: #e6f6ff; font-size: 22px; line-height: 1.4; text-align: left;
+  border: 1px solid rgba(110,205,255,.7); background: repeating-linear-gradient(0deg, rgba(120,200,255,.05) 0 1px, transparent 1px 4px), rgba(4,14,32,.95); box-shadow: 0 0 22px rgba(50,150,255,.55), inset 0 0 26px rgba(40,130,255,.25); }
+#npc .ntalk::before, #npc .ntalk::after { content: ""; position: absolute; left: -6px; right: -6px; height: 3px; background: linear-gradient(90deg, #1b6fd0, #bff0ff 25%, #4fc3ff 55%, #bff0ff 85%, #1b6fd0); box-shadow: 0 0 10px 2px rgba(80,190,255,.85); }
+#npc .ntalk::before { top: -2px; } #npc .ntalk::after { bottom: -2px; }
+#npc .tname { position: absolute; left: 14px; top: -17px; z-index: 1; max-width: 80%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 18px; border: 2px solid rgba(190,235,255,.9); background: #071a38; text-shadow: 0 0 10px #4fc3ff; box-shadow: 0 0 12px rgba(80,190,255,.75); }
+#npc p { margin: 0; min-height: 3.9em; white-space: pre-line; overflow-wrap: anywhere; text-shadow: 0 0 7px rgba(80,190,255,.6); }
+#npc p b { color: #fff; text-shadow: 0 0 9px #4fc3ff, 0 0 18px #4fc3ff; }
+#npc .more { position: absolute; right: 12px; bottom: 4px; font-style: normal; font-size: 15px; color: #9be3ff; animation: npc-more 1s ease-in-out infinite; }
+#npc.typing .more { visibility: hidden; }
+#npc .hide { position: absolute; right: 6px; top: 5px; border: 0; background: none; color: #9fd8ff; cursor: pointer; font-size: 15px; }
+#npc .call { display: none; pointer-events: auto; cursor: pointer; margin: 0 0 18px; padding: 4px 18px; color: #fff; font: inherit; font-size: 21px; border: 1px solid #6fd2ff; background: rgba(4,18,42,.95); box-shadow: 0 0 14px rgba(70,190,255,.7); }
+#npc.closed .ntalk, #npc.closed .who { display: none; } #npc.closed .call { display: block; }
+body.with-npc footer { padding-bottom: 300px; } /* room to scroll the last covers above the guide */
+@media (max-width: 760px) { #npc { --h: calc(240px * var(--npc, 1)); right: 4px; } #npc .ntalk { width: 56vw; font-size: 18px; margin-bottom: 40px; } body.with-npc footer { padding-bottom: 230px; } }
+@keyframes npc-in { from { transform: translateX(60px); opacity: 0; } }
+@keyframes npc-breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.004, 1.012); } }
+@keyframes npc-more { 50% { transform: translateY(3px); } }
