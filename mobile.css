@@ -25,6 +25,10 @@
   .heading h1 { font-size: 30px; }
   .menu { left: auto; right: 0; }
 
+  /* the moving system-window background on every page, the home page included */
+  #sysbg { display: block; }
+  footer { border-top-color: rgba(80,170,255,.35); }
+
   /* three equal counters */
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px 6px; }
   .stats span { padding: 6px 4px; text-align: center; font-size: 16px; line-height: 1.2; }
