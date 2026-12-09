@@ -91,7 +91,9 @@
     return `<a class="card" href="${link('game', g.id)}" data-id="${esc(g.id)}"><div class="${glowClass(S, g)}"><div class="cv" style="background:${grad(g)}">
       <div class="ph">${esc(g.title)}</div>${cover ? `<img loading="lazy" src="${safeUrl(cover)}" alt="${esc(g.title)}" onerror="this.remove()">` : ''}
       ${safeUrl(g.platform) ? `<img class="plat" style="--ps:${clamp(g.platformSize, 30, 300, 100) / 100}" src="${safeUrl(g.platform)}" alt="" onerror="this.remove()">` : ''}
-      ${p !== null && p < 100 ? `<span class="pct">แปลแล้ว ${p}%</span><span class="bar" style="width:${p}%"></span>` : ''}</div></div>
+      ${p !== null && p < 100 ? `<span class="pct">แปลแล้ว ${p}%</span><span class="bar" style="width:${p}%"></span>` : ''}
+      ${g.showTranslator && g.translator ? `<span class="trn${p !== null && p < 100 ? ' under' : ''}${g.translatorRed ? ' red' : ''}${g.translatorRed && g.errFx === 'warn' ? ' warn' : ''}"><i data-text="ผู้แปล ${esc(g.translator)}">ผู้แปล ${esc(g.translator)}</i></span>` : ''}
+      ${g.errBox ? `<span class="errbox${g.errFx === 'warn' ? ' warn' : ''}"><i data-text="${esc(g.errText || 'ERROR')}">${esc(g.errText || 'ERROR')}</i></span>` : ''}</div></div>
       <div class="cn">${esc(g.title)}</div><div class="cm">${n !== null ? `⬇ ${num(n)} ครั้ง` : esc(g.status || '')}</div></a>`;
   };
   const row = (title, list) => (list.length ? `<section class="sec"><h3>${esc(title)}</h3><div class="row">${list.map(card).join('')}</div></section>` : '');

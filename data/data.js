@@ -50,6 +50,33 @@ window.SITE_DATA = {
  ],
  "games": [
   {
+   "id": "game-mxgff2gw",
+   "title": "ATTACK ON TITAN 3 ",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้"
+   ],
+   "status": "อยู่ในแผน",
+   "progress": null,
+   "updated": "2026-12-09",
+   "files": [],
+   "shots": [],
+   "previews": [],
+   "cover": "media/attack_on_titan_3_a-o-t-_3_1-mxgfi97q.webp",
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "banner": "media/45fe469d50a43abc64fd3a4d86f51e538a2d3bc4-mxgfiikw.jpg",
+   "music": "media/Ver---Ai-Higuchi-Akuma-no-Ko-Anime-Speci-mxgfk6kl.mp3",
+   "musicClip": {
+    "start": 5.7,
+    "end": 0
+   },
+   "showTranslator": true,
+   "translator": "Marshall2x",
+   "errBox": true,
+   "errText": "มีแผนพัฒนาแปลภาษาไทย",
+   "errFx": "warn"
+  },
+  {
    "id": "game-mxevlkgb",
    "title": "FAIRY TAIL ( 77% )",
    "categories": [],
@@ -73,18 +100,19 @@ window.SITE_DATA = {
     "start": 1.7,
     "end": 0
    },
-   "steamAppId": "https://store.steampowered.com/app/1233260/FAIRY_TAIL/"
+   "steamAppId": "https://store.steampowered.com/app/1233260/FAIRY_TAIL/",
+   "translator": "Marshall2x"
   },
   {
    "id": "game-mxeo9lde",
-   "title": "Sword Art Online: Unleash Blading v1.7.0 ( 65% ยังแปลไม่หมด )",
+   "title": "Sword Art Online: Unleash Blading v1.9.16 ( 87% ยังแปลไม่หมด )",
    "categories": [
     "ต่อสู้",
     "วิชวลโนเวล",
     "RPG"
    ],
    "status": "กำลังแปล",
-   "progress": 65,
+   "progress": 78,
    "updated": "2026-12-08",
    "files": [
     {
@@ -118,7 +146,11 @@ window.SITE_DATA = {
     "start": 225.1,
     "end": 0
    },
-   "rules": "ไฟล์แปลนี้จัดทำโดย [MARSHALL2X] แจกฟรีเท่านั้น\n[ห้ามจำหน่าย] หรือเรียกเก็บเงินจากไฟล์นี้ทุกกรณี\nห้ามนำไฟล์ไปอัปโหลดต่อที่อื่นโดยไม่ได้รับอนุญาต\nห้ามแก้ไข ดัดแปลง หรือแอบอ้างเป็นผลงานของตัวเอง\nหากต้องการแชร์ ให้แชร์ [ลิงก์หน้าเว็บนี้] เท่านั้น\nใช้กับเกมเวอร์ชัน [1.7.0] เท่านั้น\nก่อนติดตั้ง ให้ [ส่งออกเซฟ] เก็บไว้ก่อนทุกครั้ง\nผู้ใช้ยอมรับความเสี่ยงจากการติดตั้งด้วยตัวเอง\nลิขสิทธิ์ตัวเกมเป็นของผู้พัฒนา ไฟล์นี้เป็นงานแปลของแฟน\nฉันอ่านและยอมรับกฎทั้งหมดข้างต้น"
+   "rules": "ไฟล์แปลนี้จัดทำโดย [MARSHALL2X] แจกฟรีเท่านั้น\n[ห้ามจำหน่าย] หรือเรียกเก็บเงินจากไฟล์นี้ทุกกรณี\nห้ามนำไฟล์ไปอัปโหลดต่อที่อื่นโดยไม่ได้รับอนุญาต\nห้ามแก้ไข ดัดแปลง หรือแอบอ้างเป็นผลงานของตัวเอง\nหากต้องการแชร์ ให้แชร์ [ลิงก์หน้าเว็บนี้] เท่านั้น\nใช้กับเกมเวอร์ชัน [1.7.0] เท่านั้น\nก่อนติดตั้ง ให้ [ส่งออกเซฟ] เก็บไว้ก่อนทุกครั้ง\nผู้ใช้ยอมรับความเสี่ยงจากการติดตั้งด้วยตัวเอง\nลิขสิทธิ์ตัวเกมเป็นของผู้พัฒนา ไฟล์นี้เป็นงานแปลของแฟน\nฉันอ่านและยอมรับกฎทั้งหมดข้างต้น",
+   "howto": "ตัวเกมบังคับใช้ เวอชั่น 1.9.16 ให้อัพเดทตัวเกมส์ให้เป็นเวอชั่นล่าสุด ( โหลด asset เกมให้ครบ )\nโหลดเครึ่องมือ SAO UB ภาษาไทย วิธีติดตั้งอยู่ในแอพเครึ่องมือแล้ว\nหากผู้ใช้ เวอชั่นเก่ากว่านั้น จะติดตั้งไม่ได้ ตรวจสอบให้แน่ใจ เวอชั่น 1.9.16 แล้ว \nแปล ชื่อตัวละคร , สกิล , ด่านแล้ว\n77 % เหลือแปลเนื้่อเรื่องอีกราวๆ 17,000 อักษร",
+   "translatorRed": false,
+   "showTranslator": true,
+   "translator": "Marshall2x"
   },
   {
    "id": "game-mxemafax",
@@ -162,7 +194,9 @@ window.SITE_DATA = {
     "start": 44.5,
     "end": 0
    },
-   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?",
+   "translator": "Marshall2x",
+   "showTranslator": false
   },
   {
    "id": "game-mxem3k5g",
@@ -207,7 +241,8 @@ window.SITE_DATA = {
     "end": 0
    },
    "baseDownloads": 71,
-   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?",
+   "showTranslator": false
   },
   {
    "id": "game-mxely4uz",
@@ -252,7 +287,8 @@ window.SITE_DATA = {
     "end": 0
    },
    "baseDownloads": 213,
-   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?",
+   "showTranslator": false
   },
   {
    "id": "game-mxelq8zl",
@@ -291,7 +327,8 @@ window.SITE_DATA = {
     "end": 0
    },
    "baseDownloads": 1502,
-   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?",
+   "showTranslator": false
   },
   {
    "id": "game-mxelh0jf",
@@ -332,7 +369,7 @@ window.SITE_DATA = {
    "steamAppId": "https://store.steampowered.com/app/234670/NARUTO_SHIPPUDEN_Ultimate_Ninja_STORM_3_Full_Burst_HD/",
    "translator": "Marshall2x",
    "view": {
-    "zoom": 105,
+    "zoom": 100,
     "x": 0,
     "y": 0
    },
@@ -344,7 +381,8 @@ window.SITE_DATA = {
     "end": 0
    },
    "baseDownloads": 2288,
-   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?",
+   "showTranslator": false
   },
   {
    "id": "game-mxehzfcy",
@@ -387,7 +425,8 @@ window.SITE_DATA = {
     "end": 0
    },
    "baseDownloads": 883,
-   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?",
+   "showTranslator": true
   },
   {
    "id": "sample-1",
@@ -510,11 +549,11 @@ window.SITE_DATA = {
     "media/120-1793640093-905243824-mxegt828.webp"
    ],
    "cover": "media/0e5cfd44d28684cc12f2abc131f309a93a2165fd-mxegosym.avif",
-   "banner": "media/capsule_616x353-mxegp9np.jpg",
+   "banner": "media/ac9ff94ab7bbe15fa28046e8cd90ce1d0ba1e5ae-mxg6j71i.avif",
    "steamAppId": "https://store.steampowered.com/app/2928600/Demon_Slayer_Kimetsu_no_Yaiba_The_Hinokami_Chronicles_2/",
    "version": "1.10",
    "translator": "Marshall2x",
-   "video": "media/Demon-Slayer--Kimetsu-no-Yaiba--The-Hino-mxep7hr1.mp4",
+   "video": "",
    "view": {
     "zoom": 112,
     "x": -1,
@@ -529,7 +568,12 @@ window.SITE_DATA = {
    "platformSize": 100,
    "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
    "baseDownloads": 2213,
-   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?"
+   "notice": "ไฟลแปลนี้ แปลโดย [Marshall2x]\nไม่อนุญาติให้นำไปอัปโหลดต่อ หรือ นำไปใช้หารายได้เข้าตัวเองโดยไม่ได้รับอนุญาติ\nคุณยอมรับเงื่อนไขนี้หรือไม่?",
+   "music": "media/Demon-Slayer-_-Infinity-Castle-Theme-But-mxg72jo3.mp3",
+   "musicClip": {
+    "start": 9.7,
+    "end": 0
+   }
   },
   {
    "id": "sample-4",

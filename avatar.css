@@ -118,3 +118,28 @@
 @keyframes g-bar { 0%, 100% { transform: none; filter: none; } 36% { transform: translateX(-12px); filter: brightness(1.8); } 39% { transform: translateX(9px); opacity: .45; } 42% { transform: none; opacity: 1; } 71% { transform: scaleX(.82); } 74% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gate.red .nwin, .gate.red .nwin::before, .gate.red .nwin::after, .gate.red .ntitle, .gate.red .ntitle::before, .gate.red .ntitle::after, .gate.red .nmark, .gtape span { animation: none; } .gate.red .ntitle::before, .gate.red .ntitle::after { display: none; } }
 @media (max-height: 700px) { .gtape:last-child { display: none; } }
+
+/* translator badge + red error box on cards */
+.cv .trn { position: absolute; right: 8px; top: 8px; z-index: 2; padding: 0 8px; border-radius: 5px; background: rgba(0,0,0,.72); font-size: 15px; max-width: 80%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv .trn.under { top: 38px; }
+.cv .trn.red, .cv .errbox { color: #ff3347; border: 1px solid #ff3347; background: rgba(40,0,0,.78); text-shadow: 0 0 6px #ff1f3a; box-shadow: 0 0 10px rgba(255,30,60,.7), inset 0 0 8px rgba(255,30,60,.4); animation: c-blink .9s steps(1, end) infinite; }
+.cv .errbox { position: absolute; left: 12%; right: 12%; bottom: 14%; z-index: 2; min-height: 40px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 8px; font-size: 18px; letter-spacing: .06em; border-radius: 0; line-height: 1.2; }
+@keyframes c-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } 70% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .cv .trn.red, .cv .errbox { animation: none; } }
+
+/* WARNING style (same look as the SAO rules window): hazard tape, glitch text, alarm glow */
+.cv .warn { animation: c-alarm 1.6s ease-in-out infinite, c-jolt 3.2s steps(1, end) infinite; background: rgba(30,0,4,.88); border: 2px solid #ff3347; color: #ff3347; text-shadow: 0 0 8px #ff2e44; box-shadow: 0 0 14px rgba(255,35,55,.85), inset 0 0 12px rgba(255,35,55,.45); overflow: hidden; }
+.cv .warn::before, .cv .warn::after { content: ""; position: absolute; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(135deg, #ff3347 0 6px, #1a0004 6px 12px); }
+.cv .warn::before { top: 0; } .cv .warn::after { bottom: 0; }
+.cv .warn i { position: relative; font-style: normal; font-weight: 700; letter-spacing: .14em; padding: 6px 0; animation: c-shake 2.4s steps(1, end) infinite; }
+.cv .errbox.warn i { padding: 8px 0; }
+.cv .warn i::before, .cv .warn i::after { content: attr(data-text); position: absolute; inset: 6px 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: .85; }
+.cv .errbox.warn i::before, .cv .errbox.warn i::after { inset: 8px 0; }
+.cv .warn i::before { color: #35e6ff; mix-blend-mode: screen; animation: g-slice-a 2.4s steps(1, end) infinite; }
+.cv .warn i::after { color: #fff; animation: g-slice-b 2.4s steps(1, end) infinite; }
+.cv .trn.warn { padding: 5px 8px 0; min-width: 0; } .cv .trn.warn i { display: block; overflow: hidden; text-overflow: ellipsis; letter-spacing: .05em; }
+.cv .trn.warn.under { top: 38px; }
+@keyframes c-alarm { 50% { box-shadow: 0 0 26px rgba(255,35,55,1), inset 0 0 22px rgba(255,35,55,.6); } }
+@keyframes c-jolt { 0%, 100% { transform: none; } 55% { transform: translateX(-3px) skewX(4deg); } 58% { transform: translateX(3px); } 61% { transform: none; } }
+@keyframes c-shake { 0%, 100% { transform: none; } 41% { transform: translate(-2px, 1px) skewX(8deg); } 44% { transform: translate(2px, -1px); } 47% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cv .warn, .cv .warn i, .cv .warn i::before, .cv .warn i::after { animation: none; } .cv .warn i::before, .cv .warn i::after { display: none; } }
