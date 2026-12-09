@@ -77,14 +77,14 @@ window.SITE_DATA = {
   },
   {
    "id": "game-mxeo9lde",
-   "title": "Sword Art Online: Unleash Blading v1.7.0 ภาษาไทย ",
+   "title": "Sword Art Online: Unleash Blading v1.7.0 ( 79% ยังแปลไม่หมด )",
    "categories": [
     "ต่อสู้",
     "วิชวลโนเวล",
     "RPG"
    ],
-   "status": "แปลครบแล้ว",
-   "progress": 100,
+   "status": "กำลังแปล",
+   "progress": 79,
    "updated": "2026-12-08",
    "files": [
     {
@@ -94,7 +94,14 @@ window.SITE_DATA = {
     }
    ],
    "shots": [],
-   "previews": [],
+   "previews": [
+    "media/2026-12-09-072210-mxfe508c.png",
+    "media/2026-12-09-072521-mxfe507q.png",
+    "media/2026-12-09-072732-mxfe506k.png",
+    "media/2026-12-09-072702-mxfe5077.png",
+    "media/2026-12-09-072609-mxfe507g.png",
+    "media/2026-12-09-072438-mxfe5082.png"
+   ],
    "cover": "media/SAO_UB_Shutdown_Feature-mxeoer13.webp",
    "logo": "media/logo_ab_en-mxeofadd.png",
    "banner": "media/0x1900-000000-80-0-0-mxf2l127.jpg",
