@@ -77,14 +77,14 @@ window.SITE_DATA = {
   },
   {
    "id": "game-mxeo9lde",
-   "title": "Sword Art Online: Unleash Blading v1.7.0 ( 79% ยังแปลไม่หมด )",
+   "title": "Sword Art Online: Unleash Blading v1.7.0 ( 65% ยังแปลไม่หมด )",
    "categories": [
     "ต่อสู้",
     "วิชวลโนเวล",
     "RPG"
    ],
    "status": "กำลังแปล",
-   "progress": 79,
+   "progress": 65,
    "updated": "2026-12-08",
    "files": [
     {
