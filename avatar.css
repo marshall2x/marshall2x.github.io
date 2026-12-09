@@ -56,3 +56,65 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .gframe.on.run::before { background: conic-gradient(from var(--gturn), color-mix(in srgb, var(--g) 40%, transparent) 0 55%, var(--g) 70%, #fff 76%, var(--g) 82%, color-mix(in srgb, var(--g) 40%, transparent) 96%); animation: g-turn 3.4s linear infinite; }
 @keyframes g-turn { to { --gturn: 360deg; } }
+
+/* rules before a download: red window, then green confirm window */
+.gate { z-index: 95; }
+.gate.red { --a: #ff4d5e; --b: #ffd3d8; --d: #8f0c1d; --glow: 255,55,75; --ink: #ffe9ec; --panel: 38,4,10; }
+.gate.green { --a: #3dff9d; --b: #d6ffea; --d: #0a7a45; --glow: 45,255,150; --ink: #e6fff2; --panel: 3,30,18; }
+.gate .nwin { display: flex; flex-direction: column; max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); padding: 28px 28px 24px; color: var(--ink); border-color: var(--a);
+  background: repeating-linear-gradient(0deg, rgba(var(--glow),.06) 0 1px, transparent 1px 4px), rgba(var(--panel),.96); box-shadow: 0 0 34px rgba(var(--glow),.55), inset 0 0 40px rgba(var(--glow),.28); }
+.gate .nwin::before, .gate .nwin::after { background: linear-gradient(90deg, var(--d), var(--b) 20%, var(--a) 50%, var(--b) 80%, var(--d)); box-shadow: 0 0 16px 3px rgba(var(--glow),.85); }
+.gate .nhead { margin-bottom: 12px; flex: none; }
+.gate .nmark { color: var(--b); border-color: var(--b); box-shadow: 0 0 12px rgba(var(--glow),.9), inset 0 0 10px rgba(var(--glow),.6); text-shadow: 0 0 10px var(--a); }
+.gate .ntitle { color: #fff; border-color: var(--b); box-shadow: 0 0 12px rgba(var(--glow),.8), inset 0 0 12px rgba(var(--glow),.5); text-shadow: 0 0 10px var(--a); background: rgba(var(--panel),.9); }
+.gate p { margin: 4px 0; }
+.gate .gask { flex: none; font-size: 1.08em; color: #fff; text-shadow: 0 0 10px rgba(var(--glow),.9); }
+.gate b { color: #fff; text-shadow: 0 0 9px var(--a), 0 0 18px var(--a); }
+.grules { scrollbar-width: thin; scrollbar-color: var(--a) transparent; flex: 1 1 auto; min-height: 90px; overflow-y: auto; margin: 8px 0 4px; padding: 0 6px; text-align: left; border-top: 1px solid rgba(var(--glow),.4); border-bottom: 1px solid rgba(var(--glow),.4); overscroll-behavior: contain; }
+.grules label { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; border-bottom: 1px solid rgba(var(--glow),.18); cursor: pointer; }
+.grules label:last-child { border-bottom: 0; }
+.grules input { flex: none; width: 22px; height: 22px; margin-top: 5px; accent-color: #ff4d5e; cursor: pointer; }
+.gate .gcount { flex: none; font-size: .85em; opacity: .85; }
+.gate .nacts { flex: none; margin-top: 12px; }
+.gate .nbtn { color: var(--ink); border-color: rgba(var(--glow),.8); background: linear-gradient(180deg, rgba(var(--panel),.9), rgba(0,0,0,.9)); box-shadow: inset 0 0 12px rgba(var(--glow),.35); }
+.gate .nbtn.yes { color: #fff; border-color: var(--b); box-shadow: inset 0 0 22px rgba(var(--glow),.8), 0 0 14px rgba(var(--glow),.7); }
+.gate .nbtn:disabled { opacity: .35; cursor: default; box-shadow: none; filter: none; }
+.gword { width: min(320px, 100%); margin: 12px auto 0; display: block; padding: 8px 12px; text-align: center; text-transform: uppercase; font: 700 22px "Segoe UI", sans-serif; letter-spacing: .22em; color: #fff; background: rgba(0,0,0,.55); border: 1px solid var(--a); box-shadow: inset 0 0 14px rgba(var(--glow),.45); outline: 0; }
+.gword::placeholder { color: rgba(255,255,255,.28); }
+.gword:focus { box-shadow: inset 0 0 18px rgba(var(--glow),.8), 0 0 12px rgba(var(--glow),.7); }
+.gx { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; font: 700 18px "Segoe UI", sans-serif; color: var(--b); cursor: pointer; background: rgba(0,0,0,.4); border: 1px solid var(--a); box-shadow: 0 0 10px rgba(var(--glow),.7); z-index: 2; }
+.gate .gdone { font-size: 1.25em; padding: 16px 0; color: #fff; text-shadow: 0 0 14px var(--a); }
+@media (max-width: 760px) { .gate .nwin { padding: 24px 16px 18px; font-size: 20px; } .gate .nbtn { min-width: 120px; } .gate.green .nhead { padding: 0 34px; } }
+
+/* the red window behaves like a system error: red lettering, running warning tape, glitching title and bars */
+.gate.red { --ink: #ff9aa3; background: radial-gradient(ellipse at 50% 50%, rgba(90,0,14,.72), rgba(10,0,2,.9)); }
+.gate.red .nwin { animation: g-jolt .55s steps(2, end) both, g-alarm 1.6s ease-in-out .55s infinite; }
+.gate.red .gask { color: #ff3347; text-shadow: 0 0 8px rgba(255,40,60,.95), 0 0 20px rgba(255,40,60,.6); }
+.gate.red .grules span { color: #ff9aa3; text-shadow: 0 0 6px rgba(255,45,65,.75); }
+.gate.red .grules b { color: #ff2e44; text-shadow: 0 0 1px #fff, 0 0 9px #ff2e44, 0 0 18px #ff2e44; }
+.gate.red .grules label:hover { background: rgba(255,45,65,.12); }
+.gate.red .gcount { color: #ff5666; opacity: 1; letter-spacing: .04em; }
+.gate.red .nbtn { color: #ffb3ba; text-shadow: 0 0 8px #ff2e44; }
+.gate.red .nbtn.yes { color: #fff; }
+.gate.red .nmark { color: #ff3347; border-color: #ff3347; animation: g-blink .8s steps(1, end) infinite; }
+.gate.red .ntitle { position: relative; color: #ff3347; border-color: #ff3347; letter-spacing: .22em; text-shadow: 0 0 10px #ff2e44; animation: g-shake 2.4s steps(1, end) infinite; }
+.gate.red .ntitle::before, .gate.red .ntitle::after { content: attr(data-text); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: .85; }
+.gate.red .ntitle::before { color: #35e6ff; mix-blend-mode: screen; animation: g-slice-a 2.4s steps(1, end) infinite; }
+.gate.red .ntitle::after { color: #fff; animation: g-slice-b 2.4s steps(1, end) infinite; }
+.gate.red .nwin::before, .gate.red .nwin::after { animation: g-bar 2.1s steps(1, end) infinite; }
+.gate.red .nwin::after { animation-delay: .35s; }
+.gtape { flex: none; height: 22px; margin: 2px -8px 6px; overflow: hidden; white-space: nowrap; text-align: left; border-top: 1px solid #ff3347; border-bottom: 1px solid #ff3347;
+  background: repeating-linear-gradient(135deg, rgba(255,35,55,.34) 0 10px, rgba(0,0,0,.55) 10px 20px); box-shadow: 0 0 10px rgba(255,40,60,.6); }
+.gtape span { display: inline-block; font: 800 13px/20px Consolas, "Segoe UI", monospace; letter-spacing: .18em; color: #fff; text-shadow: 0 0 6px #ff2e44, 0 0 2px #000; animation: g-tape 14s linear infinite; }
+.gtape:last-child { margin: 12px -8px 0; }
+.gtape:last-child span { animation-direction: reverse; }
+@keyframes g-tape { to { transform: translateX(-50%); } }
+@keyframes g-jolt { 0% { transform: translateX(-14px) skewX(6deg); opacity: 0; } 20% { transform: translateX(11px) skewX(-5deg); opacity: 1; } 40% { transform: translateX(-8px); opacity: .5; } 60% { transform: translateX(5px); opacity: 1; } 80% { transform: translateX(-2px); } 100% { transform: none; } }
+@keyframes g-alarm { 50% { box-shadow: 0 0 60px rgba(255,35,55,.9), inset 0 0 60px rgba(255,35,55,.45); } }
+@keyframes g-blink { 50% { opacity: .35; } }
+@keyframes g-shake { 0%, 100% { transform: none; } 41% { transform: translate(-3px, 1px) skewX(8deg); } 44% { transform: translate(3px, -1px); } 47% { transform: none; } 78% { transform: translateX(2px) skewX(-10deg); } 81% { transform: none; } }
+@keyframes g-slice-a { 0%, 100% { clip-path: inset(100% 0 0 0); } 41% { clip-path: inset(10% 0 55% 0); transform: translateX(-5px); } 44% { clip-path: inset(60% 0 8% 0); transform: translateX(4px); } 47% { clip-path: inset(100% 0 0 0); } 78% { clip-path: inset(35% 0 35% 0); transform: translateX(-4px); } 81% { clip-path: inset(100% 0 0 0); } }
+@keyframes g-slice-b { 0%, 100% { clip-path: inset(100% 0 0 0); } 42% { clip-path: inset(55% 0 20% 0); transform: translateX(5px); } 45% { clip-path: inset(5% 0 72% 0); transform: translateX(-4px); } 48% { clip-path: inset(100% 0 0 0); } 79% { clip-path: inset(70% 0 5% 0); transform: translateX(6px); } 82% { clip-path: inset(100% 0 0 0); } }
+@keyframes g-bar { 0%, 100% { transform: none; filter: none; } 36% { transform: translateX(-12px); filter: brightness(1.8); } 39% { transform: translateX(9px); opacity: .45; } 42% { transform: none; opacity: 1; } 71% { transform: scaleX(.82); } 74% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gate.red .nwin, .gate.red .nwin::before, .gate.red .nwin::after, .gate.red .ntitle, .gate.red .ntitle::before, .gate.red .ntitle::after, .gate.red .nmark, .gtape span { animation: none; } .gate.red .ntitle::before, .gate.red .ntitle::after { display: none; } }
+@media (max-height: 700px) { .gtape:last-child { display: none; } }

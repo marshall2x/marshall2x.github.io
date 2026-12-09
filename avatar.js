@@ -186,3 +186,76 @@ window.showNotice = ({ title, text, ok, cancel, url }) => {
   document.body.append(back);
   no.focus();
 };
+
+/* Rules to accept before a download (also used for the editor's preview): a red window where every rule must be
+   ticked, then a green window where the visitor types LINK START. Without a url nothing is downloaded (preview). */
+window.rulesOf = (g) => String((g && g.rules) || '').split('\n').map((x) => x.trim()).filter(Boolean);
+window.showRules = ({ rules, url }) => {
+  const make = (tag, cls, words) => { const e = document.createElement(tag); if (cls) e.className = cls; if (words) e.textContent = words; return e; };
+  const glowing = (box, words) => {
+    String(words).split(/(\[[^\]\n]*\])/).forEach((part) => { if (/^\[.*\]$/.test(part)) box.append(make('b', '', part)); else if (part) box.append(part); });
+    return box;
+  };
+  const open = (colour, mark, title) => {
+    window.closeNotice();
+    const back = make('div', `notice gate ${colour}`), win = make('div', 'nwin'), head = make('div', 'nhead');
+    win.setAttribute('role', 'alertdialog');
+    head.append(make('span', 'nmark', mark), make('span', 'ntitle', title));
+    win.append(head); back.append(win);
+    back.addEventListener('click', (e) => e.stopPropagation());
+    document.body.append(back);
+    return { back, win };
+  };
+  const button = (cls, words, run) => { const b = make('button', cls, words); b.type = 'button'; b.addEventListener('click', run); return b; };
+
+  const confirmStep = () => {
+    const { back, win } = open('green', '✓', 'CONFIRM');
+    const input = make('input', 'gword');
+    Object.assign(input, { type: 'text', placeholder: 'LINK START', autocomplete: 'off', spellcheck: false, maxLength: 20 });
+    input.setAttribute('autocapitalize', 'characters');
+    const ready = () => input.value.trim().replace(/\s+/g, ' ').toUpperCase() === 'LINK START';
+    const start = () => {
+      if (!ready()) return;
+      if (url) { // same tab, no new window: a file link (GitHub Releases) saves straight to the device
+        const a = make('a'); a.href = url; a.rel = 'noopener'; a.setAttribute('download', '');
+        document.body.append(a); a.click(); a.remove();
+      }
+      win.querySelector('.gbody').replaceChildren(make('p', 'gdone', url ? '✔ เริ่มดาวน์โหลดแล้ว' : '✔ (ตัวอย่าง ไม่ได้ดาวน์โหลดจริง)'));
+      setTimeout(() => back.remove(), 2200);
+    };
+    const go = button('nbtn yes', 'คอนเฟิร์ม', start);
+    go.disabled = true;
+    input.addEventListener('input', () => { go.disabled = !ready(); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') start(); });
+    const close = button('gx', '✕', () => back.remove());
+    close.title = 'ปิด';
+    const body = make('div', 'gbody'), acts = make('div', 'nacts');
+    acts.append(go);
+    body.append(make('p', 'gask', 'คุณต้องการเริ่มดาวน์โหลดเลยไหม?'), glowing(make('p'), 'พิมพ์คำว่า [LINK START] แล้วกดคอนเฟิร์ม'), input, acts);
+    win.append(close, body);
+    input.focus({ preventScroll: true });
+  };
+
+  const { back, win } = open('red', '!', 'WARNING');
+  const list = make('div', 'grules'), count = make('p', 'gcount'), acts = make('div', 'nacts');
+  const yes = button('nbtn yes', 'ตกลง', () => confirmStep());
+  const boxes = rules.map((rule, i) => {
+    const row = make('label'), box = make('input');
+    box.type = 'checkbox';
+    row.append(box, glowing(make('span'), `${i + 1}. ${rule}`));
+    list.append(row);
+    return box;
+  });
+  const check = () => {
+    const done = boxes.filter((b) => b.checked).length;
+    count.textContent = `ติ๊กแล้ว ${done}/${boxes.length} ข้อ`;
+    yes.disabled = done < boxes.length;
+  };
+  list.addEventListener('change', check);
+  check();
+  acts.append(yes, button('nbtn', 'ปฏิเสธ', () => back.remove()));
+  const tape = () => { const t = make('div', 'gtape'); t.setAttribute('aria-hidden', 'true'); t.append(make('span', '', '⚠ ERROR // WARNING // SYSTEM ALERT // '.repeat(6))); return t; };
+  win.querySelector('.ntitle').dataset.text = 'WARNING';
+  win.append(tape(), make('p', 'gask', 'กฎก่อนดาวน์โหลด กรุณาติ๊กยอมรับให้ครบทุกข้อ'), list, count, acts, tape());
+};
+window.addEventListener('hashchange', () => { for (const n of document.querySelectorAll('.notice.gate')) n.remove(); });

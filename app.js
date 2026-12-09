@@ -248,6 +248,8 @@
     const a = e.target.closest && e.target.closest('a.btn.dl');
     if (!a || (e.type === 'auxclick' && e.button !== 1)) return;
     const g = games.find((x) => x.id === route().arg), site = { ...NOTICE_DEFAULT, ...(S.notice || {}) };
+    const rules = rulesOf(g);
+    if (rules.length) { e.preventDefault(); showRules({ rules, url: a.getAttribute('href') }); return; } // this game has its own rules
     const text = g && !g.noticeOff ? (String(g.notice || '').trim() || String(site.text || '').trim()) : '';
     if (!text) return; // no message set: go straight to the download page
     e.preventDefault();
