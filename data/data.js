@@ -90,6 +90,30 @@ window.SITE_DATA = {
    "errFx": "warn"
   },
   {
+   "id": "game-mxlib56e",
+   "title": "NEET AND ANGEL ภาษาไทย (Coming Soon)",
+   "categories": [],
+   "status": "กำลังแปล",
+   "progress": 100,
+   "updated": "2026-12-13",
+   "files": [],
+   "shots": [],
+   "previews": [
+    "media/e3b0c442_z6uvxqbf-mxlifihs.jpg",
+    "media/e3b0c442_z56kbu46-mxlifil2.webp",
+    "media/e3b0c442_ojy3jeuz-mxlifil7.jpg",
+    "media/e3b0c442_e17jpo7p-mxlifilb.jpg"
+   ],
+   "cover": "media/1003166098-mxlibcb4.webp",
+   "coverRatio": "3:4",
+   "platform": "",
+   "errBox": true,
+   "errText": "กำลังแปลภาษาไทย",
+   "errFx": "warn",
+   "banner": "media/e3b0c442_ojy3jeuz-mxliezmf.jpg",
+   "hidden": false
+  },
+  {
    "id": "game-mxgff2gw",
    "title": "ATTACK ON TITAN 3 ",
    "categories": [
