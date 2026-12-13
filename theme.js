@@ -244,6 +244,9 @@
       for (const a of menu.querySelectorAll('[data-theme]')) a.classList.toggle('on', a.dataset.theme === current);
       apply();
       document.dispatchEvent(new Event('themechange'));
+      // the guide list marks whoever the new theme brings
+      const g = document.querySelector('.guidedrop');
+      if (g && window.guideMenu) g.outerHTML = window.guideMenu();
     }
     menu.classList.remove('open');
   });

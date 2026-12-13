@@ -81,7 +81,7 @@
     const gap = Math.round(clamp((S.plate || {}).gap, 0, 100, 12));
     $('#nav').innerHTML = `<a class="brand" href="#/" style="gap:${gap}px">${avatarHtml(S, Math.round(clamp(S.logoSize, 50, 220, 100) * 0.36), plain)}${plateHtml(S, plain, () => nav(lastRoute))}</a>
       <nav class="tabs">${tabs.map(([k, l, h]) => `<a href="${h}" class="${here === k ? 'on' : ''}">${esc(l)}</a>`).join('')}</nav>
-      <div class="nav-r"><input class="search" id="q" type="search" placeholder="ค้นหาเกม…" value="${r.page === 'search' ? esc(r.arg) : ''}">${window.themeMenu ? window.themeMenu() : ''}</div>`;
+      <div class="nav-r"><input class="search" id="q" type="search" placeholder="ค้นหาเกม…" value="${r.page === 'search' ? esc(r.arg) : ''}">${window.themeMenu ? window.themeMenu() : ''}${window.guideMenu ? window.guideMenu() : ''}</div>`;
     document.documentElement.style.setProperty('--top', $('#nav').offsetHeight + 'px'); // a big framed picture makes the bar taller
     const q = $('#q');
     q.oninput = () => { const v = q.value.trim(); history.replaceState(null, '', v ? link('search', v) : lastPage); render(true); };

@@ -537,20 +537,26 @@ window.SITE_DATA = {
   },
   {
    "id": "sample-1",
-   "title": "Attack on Titan 2 / A.O.T. FINAL BATTLE (80%)",
+   "title": "Attack on Titan 2 / A.O.T. FINAL BATTLE (100%)",
    "categories": [
     "แอ็กชัน",
     "ต่อสู้"
    ],
-   "status": "กำลังแปล",
-   "progress": 80,
+   "status": "แปลครบแล้ว",
+   "progress": 100,
    "updated": "2026-12-01",
    "version": "1.2",
    "gameVersion": "1.05",
    "translator": "Marshall2x",
    "desc": "เว็บไซต์ จัดทำขึ้นมาเพื่อเผยแพร่ผลงาน แปลภาษาไทย - Marshall2x \nมีแนวคิดสนับสนุนให้บริษัทเกมหันมาเพิ่มซับไทยมากขึ้น โดยขัดเกลาภาษาอย่างละเอียด\nไม่สนับสนุน การทำไฟล์เกมผิดลิขสิทธิ์ทุกรูปแบบเพื่อมาใช้งานมอดภาษาไทย หรือ การแอบขโมยผลงานเพื่อหวังผลกำไรส่วนตัว\n",
    "howto": "1. ดาวโหลด เครึ่องมือ AOT TOOL\n2. เปิดโปรแกรม เลือกโฟลเดอร์ดาวโหลด จาก Steam\n3. ติดติ้งเปิดเกมส์เลย",
-   "files": [],
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "https://www.mediafire.com/file/v8m432foam6w1t7/AoT_Thai_Installer.exe/file",
+     "size": ""
+    }
+   ],
    "baseDownloads": null,
    "shots": [],
    "cover": "media/MV5BMTY4NzZlMGMtODY0NS00MWFiLThlZjUtZDNj-mxeg5854.jpg",
@@ -564,7 +570,23 @@ window.SITE_DATA = {
    },
    "logoSize": 175,
    "banner": "media/visual-img-mxeg5me6.webp",
-   "previews": [],
+   "previews": [
+    "media/2026-12-13-133916-mxlrymb5.webp",
+    "media/2026-12-13-134201-mxlrym0g.webp",
+    "media/2026-12-13-133940-mxlrym5l.webp",
+    "media/2026-12-13-133754-mxlrymm3.webp",
+    "media/2026-12-13-133822-mxlrymgg.webp",
+    "media/2026-12-13-133709-mxlrymr9.webp",
+    "media/2026-12-13-133651-mxlrymwy.webp",
+    "media/2026-12-08-180458-mxlryn4k.webp",
+    "media/2026-12-08-180415-mxlryna6.webp",
+    "media/2026-12-08-180354-mxlrynfr.webp",
+    "media/2026-12-08-180311-mxlrynlo.webp",
+    "media/2026-12-08-180229-mxlrynqm.webp",
+    "media/2026-12-08-180135-mxlrynve.webp",
+    "media/2026-12-08-175911-mxlryo0z.webp",
+    "media/2026-12-08-175840-mxlryo64.webp"
+   ],
    "videoClip": {
     "start": 5.6,
     "end": 188.4
