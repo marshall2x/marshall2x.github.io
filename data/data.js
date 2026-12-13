@@ -123,12 +123,12 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/2026-12-09-072210-mxfe508c.png",
-    "media/2026-12-09-072521-mxfe507q.png",
-    "media/2026-12-09-072732-mxfe506k.png",
-    "media/2026-12-09-072702-mxfe5077.png",
-    "media/2026-12-09-072609-mxfe507g.png",
-    "media/2026-12-09-072438-mxfe5082.png"
+    "media/2026-12-09-072210-mxfe508c.webp",
+    "media/2026-12-09-072521-mxfe507q.webp",
+    "media/2026-12-09-072732-mxfe506k.webp",
+    "media/2026-12-09-072702-mxfe5077.webp",
+    "media/2026-12-09-072609-mxfe507g.webp",
+    "media/2026-12-09-072438-mxfe5082.webp"
    ],
    "cover": "media/SAO_UB_Shutdown_Feature-mxeoer13.webp",
    "logo": "media/logo_ab_en-mxeofadd.png",
@@ -171,13 +171,13 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/1003068736-mxemco6p.jpg",
-    "media/1003067833-mxemcodl.jpg",
-    "media/1003068729-mxemco5c.jpg",
-    "media/1003068730-mxemco7q.jpg",
-    "media/1003068731-mxemco97.jpg",
-    "media/1003067835-mxemcobb.jpg",
-    "media/1003067834-mxemcoch.jpg"
+    "media/1003068736-mxemco6p.webp",
+    "media/1003067833-mxemcodl.webp",
+    "media/1003068729-mxemco5c.webp",
+    "media/1003068730-mxemco7q.webp",
+    "media/1003068731-mxemco97.webp",
+    "media/1003067835-mxemcobb.webp",
+    "media/1003067834-mxemcoch.webp"
    ],
    "cover": "media/images-10-mxemaist.jpg",
    "banner": "media/c20176f06e78052c7cdc9964c1e4f4c4b8394ae5-mxemalhs.avif",
@@ -217,17 +217,17 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/1003070047-mxem5goi.jpg",
-    "media/1003070067-mxem5g50.jpg",
-    "media/1003070056-mxem5g6o.jpg",
-    "media/1003070053-mxem5ga9.jpg",
-    "media/1003070054-mxem5gc0.jpg",
-    "media/1003070055-mxem5ge1.jpg",
-    "media/1003070052-mxem5gfs.jpg",
-    "media/1003070057-mxem5g8f.jpg",
-    "media/1003070050-mxem5gjz.jpg",
-    "media/1003070048-mxem5ghe.jpg",
-    "media/1003070051-mxem5gli.png"
+    "media/1003070047-mxem5goi.webp",
+    "media/1003070067-mxem5g50.webp",
+    "media/1003070056-mxem5g6o.webp",
+    "media/1003070053-mxem5ga9.webp",
+    "media/1003070054-mxem5gc0.webp",
+    "media/1003070055-mxem5ge1.webp",
+    "media/1003070052-mxem5gfs.webp",
+    "media/1003070057-mxem5g8f.webp",
+    "media/1003070050-mxem5gjz.webp",
+    "media/1003070048-mxem5ghe.webp",
+    "media/1003070051-mxem5gli.webp"
    ],
    "cover": "media/images-9-mxem47mb.jpg",
    "steamAppId": "https://store.steampowered.com/app/425220/One_Piece_Burning_Blood/",
@@ -263,11 +263,11 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/1003165396-mxem0z95.jpg",
-    "media/1003165394-mxem0zbg.jpg",
-    "media/1003165395-mxem0zc3.jpg",
-    "media/1003165392-mxem0zcj.jpg",
-    "media/1003165393-mxem0zdb.jpg"
+    "media/1003165396-mxem0z95.webp",
+    "media/1003165394-mxem0zbg.webp",
+    "media/1003165395-mxem0zc3.webp",
+    "media/1003165392-mxem0zcj.webp",
+    "media/1003165393-mxem0zdb.webp"
    ],
    "cover": "media/ppzendU4CtnBu8bGKNV1Dt6x-mxely8bk.avif",
    "steamAppId": "https://store.steampowered.com/app/1372110/JoJos_Bizarre_Adventure_AllStar_Battle_R/",
@@ -306,11 +306,11 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/1003069711-mxelsuz1.jpg",
-    "media/1003069718-mxelsuyk.jpg",
-    "media/1003069708-mxelsv0m.jpg"
+    "media/1003069711-mxelsuz1.webp",
+    "media/1003069718-mxelsuyk.webp",
+    "media/1003069708-mxelsv0m.webp"
    ],
-   "cover": "media/MV5BZmY1OTg1ZWQtMTNmNS00NTZkLTkwYzYtNjYx-mxelr8ue.jpg",
+   "cover": "media/MV5BZmY1OTg1ZWQtMTNmNS00NTZkLTkwYzYtNjYx-mxelr8ue.webp",
    "banner": "media/272510-mxeqr4gf.webp",
    "view": {
     "zoom": 104,
@@ -349,20 +349,20 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/1003069177-mxelmnir.jpg",
-    "media/1003069718-mxelmuqt.jpg",
-    "media/1003069183-mxelmnes.jpg",
-    "media/1003069708-mxelmn9d.jpg",
-    "media/1003069193-mxelmn8h.jpg",
-    "media/1003069189-mxelmnaw.jpg",
-    "media/1003069186-mxelmncc.jpg",
-    "media/1003069188-mxelmndy.jpg",
-    "media/1003069191-mxelmnbn.jpg",
-    "media/1003069187-mxelmndc.jpg",
-    "media/1003069185-mxelmnfx.jpg",
-    "media/1003069181-mxelmngr.jpg",
-    "media/1003069182-mxelmnhx.jpg",
-    "media/1003069180-mxelmnjj.jpg"
+    "media/1003069177-mxelmnir.webp",
+    "media/1003069718-mxelmuqt.webp",
+    "media/1003069183-mxelmnes.webp",
+    "media/1003069708-mxelmn9d.webp",
+    "media/1003069193-mxelmn8h.webp",
+    "media/1003069189-mxelmnaw.webp",
+    "media/1003069186-mxelmncc.webp",
+    "media/1003069188-mxelmndy.webp",
+    "media/1003069191-mxelmnbn.webp",
+    "media/1003069187-mxelmndc.webp",
+    "media/1003069185-mxelmnfx.webp",
+    "media/1003069181-mxelmngr.webp",
+    "media/1003069182-mxelmnhx.webp",
+    "media/1003069180-mxelmnjj.webp"
    ],
    "cover": "media/MV5BMzAyZTUzOTctYmY2NC00NGY5LWJkYjgtZGIx-mxelhhyx.jpg",
    "banner": "media/capsule_616x353-1-mxeljcry.jpg",
@@ -403,12 +403,12 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/1003067746-mxei49x4.jpg",
-    "media/1003067741-mxei49yu.jpg",
-    "media/1003067742-mxei49y9.jpg",
-    "media/1003067749-mxei49wq.jpg"
+    "media/1003067746-mxei49x4.webp",
+    "media/1003067741-mxei49yu.webp",
+    "media/1003067742-mxei49y9.webp",
+    "media/1003067749-mxei49wq.webp"
    ],
-   "cover": "media/MV5BMWMwMjMyZWYtZTJkOC00MzM0LTg3OGQtZmY3-mxei3ll7.jpg",
+   "cover": "media/MV5BMWMwMjMyZWYtZTJkOC00MzM0LTg3OGQtZmY3-mxei3ll7.webp",
    "banner": "media/f0efc59c532fc242017ee12e9b691cf13e19e834-mxei3oz5.avif",
    "steamAppId": "https://store.steampowered.com/app/543870/NARUTO_SHIPPUDEN_Ultimate_Ninja_STORM_2/",
    "translator": "Marshall2x",
@@ -448,7 +448,7 @@ window.SITE_DATA = {
    "shots": [],
    "cover": "media/MV5BMTY4NzZlMGMtODY0NS00MWFiLThlZjUtZDNj-mxeg5854.jpg",
    "video": "media/Attack-on-Titan-2--Final-Battle---Featur-mxep1kc8.mp4",
-   "logo": "media/Attack-on-Titan-2-Final-Battle-Logo-mxefl0yj.png",
+   "logo": "media/Attack-on-Titan-2-Final-Battle-Logo-mxefl0yj.webp",
    "steamAppId": "https://store.steampowered.com/app/449800/Attack_on_Titan_AOT_Wings_of_Freedom/",
    "view": {
     "zoom": 102,
@@ -456,7 +456,7 @@ window.SITE_DATA = {
     "y": 0
    },
    "logoSize": 175,
-   "banner": "media/visual-img-mxeg5me6.jpg",
+   "banner": "media/visual-img-mxeg5me6.webp",
    "previews": [],
    "videoClip": {
     "start": 5.6,
@@ -486,22 +486,22 @@ window.SITE_DATA = {
    "baseDownloads": 342,
    "shots": [],
    "previews": [
-    "media/1003165509-mxegdpbr.jpg",
-    "media/1003165529-mxegdp94.jpg",
-    "media/1003165525-mxegdp9b.jpg",
-    "media/1003165526-mxegdp9m.jpg",
-    "media/1003165527-mxegdp9s.jpg",
-    "media/1003165522-mxegdp9z.jpg",
-    "media/1003165523-mxegdpa6.jpg",
-    "media/1003165524-mxegdpad.jpg",
-    "media/1003165519-mxegdpak.jpg",
-    "media/1003165520-mxegdpar.jpg",
-    "media/1003165521-mxegdpay.jpg",
-    "media/1003165515-mxegdpb5.jpg",
-    "media/1003165516-mxegdpbc.jpg",
-    "media/1003165513-mxegdpbk.jpg"
+    "media/1003165509-mxegdpbr.webp",
+    "media/1003165529-mxegdp94.webp",
+    "media/1003165525-mxegdp9b.webp",
+    "media/1003165526-mxegdp9m.webp",
+    "media/1003165527-mxegdp9s.webp",
+    "media/1003165522-mxegdp9z.webp",
+    "media/1003165523-mxegdpa6.webp",
+    "media/1003165524-mxegdpad.webp",
+    "media/1003165519-mxegdpak.webp",
+    "media/1003165520-mxegdpar.webp",
+    "media/1003165521-mxegdpay.webp",
+    "media/1003165515-mxegdpb5.webp",
+    "media/1003165516-mxegdpbc.webp",
+    "media/1003165513-mxegdpbk.webp"
    ],
-   "cover": "media/06e9409333f9537245c142a3e75db7fd-mxegbt9h.png",
+   "cover": "media/06e9409333f9537245c142a3e75db7fd-mxegbt9h.webp",
    "banner": "media/header-mxegcadu.jpg",
    "view": {
     "zoom": 100,
@@ -560,7 +560,7 @@ window.SITE_DATA = {
     "y": 3
    },
    "logoSize": 140,
-   "logo": "media/logo-mxep9hfx.png",
+   "logo": "media/logo-mxep9hfx.webp",
    "videoClip": {
     "start": 5.1,
     "end": 93.8
@@ -596,10 +596,10 @@ window.SITE_DATA = {
    "baseDownloads": 1118,
    "shots": [],
    "previews": [
-    "media/1003165160-mxeh46ap.jpg",
-    "media/1003165162-mxeh4670.png",
-    "media/1003165164-mxeh465k.png",
-    "media/1003165163-mxeh463l.png"
+    "media/1003165160-mxeh46ap.webp",
+    "media/1003165162-mxeh4670.webp",
+    "media/1003165164-mxeh465k.webp",
+    "media/1003165163-mxeh463l.webp"
    ],
    "cover": "media/2ZfAUG5CTXdM34S1OhmMW1zF-mxegz49w.webp",
    "banner": "media/PXDZL5F1WRpHExo2wsPq5tFz-mxegz7fh.webp",
@@ -633,13 +633,13 @@ window.SITE_DATA = {
    ],
    "shots": [],
    "previews": [
-    "media/1003165175-mxehbzyt.jpg",
-    "media/1003067739-mxehw37c.jpg",
-    "media/1003067740-mxehw36x.jpg",
-    "media/1003067738-mxehw37p.jpg",
-    "media/1003067749-mxei5eim.jpg"
+    "media/1003165175-mxehbzyt.webp",
+    "media/1003067739-mxehw37c.webp",
+    "media/1003067740-mxehw36x.webp",
+    "media/1003067738-mxehw37p.webp",
+    "media/1003067749-mxei5eim.webp"
    ],
-   "cover": "media/MV5BNzg5OTZhZjUtMmEwOC00ZGI1LTljOTgtNDMz-mxehanq2.jpg",
+   "cover": "media/MV5BNzg5OTZhZjUtMmEwOC00ZGI1LTljOTgtNDMz-mxehanq2.webp",
    "banner": "media/images-6-mxehaqv6.jpg",
    "steamAppId": "https://store.steampowered.com/app/495140/NARUTO_Ultimate_Ninja_STORM/",
    "view": {
