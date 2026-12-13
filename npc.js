@@ -15,7 +15,7 @@
     const N = { ...DEFAULT, ...(S.npc || {}) }, x = (S.themes || []).find((t) => t && (t.guideName || t.guideVoices)), g3 = S.guide3 || {};
     const all = [{ id: 'cha', name: N.name, credit: N.credit, voices: N.voices, dir: 'npc', cls: '' }];
     if (x) all.push({ id: 'queen', name: x.guideName || DEFAULT.name, credit: x.guideCredit || '', voices: x.guideVoices, dir: 'themes/guide', cls: 'bust' });
-    all.push({ id: 'third', name: g3.name || 'ผู้ช่วยนำทาง ( เจ้าหญิงผมทอง )', credit: g3.credit || '', voices: g3.voices, dir: 'guides/g3', cls: 'head', look: true });
+    all.push({ id: 'third', name: g3.name || 'ผู้ช่วยนำทาง ( คุรุมิ )', credit: g3.credit || '', voices: g3.voices, dir: 'guides/g3', cls: 'full3', look: true });
     return all;
   }
   const chosen = () => { try { return localStorage.getItem('guide') || ''; } catch { return ''; } };

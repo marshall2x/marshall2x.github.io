@@ -67,7 +67,14 @@ window.SITE_DATA = {
     "title": "Marshall2x - Translator"
    }
   ],
-  "defaultTheme": "xmas"
+  "defaultTheme": "xmas",
+  "guide3": {
+   "voices": [
+    "media/kurumi-voice-1.mp3",
+    "media/kurumi-voice-2.mp3",
+    "media/kurumi-voice-3.mp3"
+   ]
+  }
  },
  "categories": [
   "แอ็กชัน",
