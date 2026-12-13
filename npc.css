@@ -23,3 +23,6 @@ body.with-npc footer { padding-bottom: 300px; } /* room to scroll the last cover
 @keyframes npc-in { from { transform: translateX(60px); opacity: 0; } }
 @keyframes npc-breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.004, 1.012); } }
 @keyframes npc-more { 50% { transform: translateY(3px); } }
+
+#npc .who { pointer-events: auto; cursor: pointer; }
+#npc.closed .who { pointer-events: none; }

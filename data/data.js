@@ -39,8 +39,35 @@ window.SITE_DATA = {
   "npc": {
    "name": "ผู้ช่วยนำทาง ( ฮันเตอร์ชา )",
    "text": "สวัสดีค่ะ! ยินดีต้อนรับสู่คลังแปลภาษาไทยของ [Marshall2x]\n\nเลือกเกมที่สนใจ แล้วกด [ดาวน์โหลดแปลไทย] ได้เลยค่ะ\n\nรบกวนอย่านำผลงานของฉันไปแจกต่อโดยไม่ให้เครดิตนะคะ",
-   "size": 94
-  }
+   "size": 94,
+   "credit": "",
+   "voices": [
+    "media/guide-voice-1.mp3",
+    "media/guide-voice-2.mp3",
+    "media/guide-voice-3.mp3"
+   ]
+  },
+  "themes": [
+   {
+    "id": "xmas",
+    "name": "คริสต์มาส",
+    "music": "media/xmas-last-christmas.mp3",
+    "musicVolume": 15,
+    "bgImage": "media/xmas-bg-lights.webp",
+    "blur": 3,
+    "snow": 100,
+    "accent": "#ffd36a",
+    "panel": "#7a0f1c",
+    "guideName": "ผู้ช่วยนำทาง ( ราชินีโลหิต )",
+    "guideVoices": [
+     "media/xmas-voice-1.mp3",
+     "media/xmas-voice-2.mp3",
+     "media/xmas-voice-3.mp3"
+    ],
+    "title": "Marshall2x - Translator"
+   }
+  ],
+  "defaultTheme": "xmas"
  },
  "categories": [
   "แอ็กชัน",
@@ -59,14 +86,21 @@ window.SITE_DATA = {
    "files": [
     {
      "label": "ดาวน์โหลดแปลไทย",
-     "url": "",
+     "url": "https://www.mediafire.com/file/6fjj21tt88ia261/ThirstClaws_Thai_Patch_v0.02.zip/file",
      "size": ""
     }
    ],
    "shots": [],
    "previews": [],
    "cover": "media/1003166094-mxliixga.webp",
-   "coverRatio": "3:4"
+   "coverRatio": "3:4",
+   "banner": "media/1003069751-mxlmqaxa.webp",
+   "view": {
+    "zoom": 106,
+    "x": -1,
+    "y": 0
+   },
+   "logoSize": 103
   },
   {
    "id": "game-mxlifz4y",
@@ -78,7 +112,7 @@ window.SITE_DATA = {
    "files": [
     {
      "label": "ดาวน์โหลดแปลไทย",
-     "url": "",
+     "url": "https://www.mediafire.com/file/x6wu0mg0ht367u1/race-of-life-thai2x.rar/file",
      "size": ""
     }
    ],
@@ -87,7 +121,13 @@ window.SITE_DATA = {
    "cover": "media/1003166096-mxlig77q.webp",
    "coverRatio": "3:4",
    "translatorRed": true,
-   "errFx": "warn"
+   "errFx": "warn",
+   "banner": "media/1003164931-mxlmrelt.webp",
+   "view": {
+    "zoom": 100,
+    "x": 0,
+    "y": 0
+   }
   },
   {
    "id": "game-mxlib56e",
@@ -169,14 +209,14 @@ window.SITE_DATA = {
   },
   {
    "id": "game-mxeo9lde",
-   "title": "Sword Art Online: Unleash Blading v1.9.16 ( 87% ยังแปลไม่หมด )",
+   "title": "Sword Art Online: Unleash Blading v1.9.ุ62 ( แปล 100% )",
    "categories": [
     "ต่อสู้",
     "วิชวลโนเวล",
     "RPG"
    ],
    "status": "กำลังแปล",
-   "progress": 78,
+   "progress": 100,
    "updated": "2026-12-08",
    "files": [
     {
@@ -210,11 +250,14 @@ window.SITE_DATA = {
     "start": 225.1,
     "end": 0
    },
-   "rules": "ไฟล์แปลนี้จัดทำโดย [MARSHALL2X] แจกฟรีเท่านั้น\n[ห้ามจำหน่าย] หรือเรียกเก็บเงินจากไฟล์นี้ทุกกรณี\nห้ามนำไฟล์ไปอัปโหลดต่อที่อื่นโดยไม่ได้รับอนุญาต\nห้ามแก้ไข ดัดแปลง หรือแอบอ้างเป็นผลงานของตัวเอง\nหากต้องการแชร์ ให้แชร์ [ลิงก์หน้าเว็บนี้] เท่านั้น\nใช้กับเกมเวอร์ชัน [1.7.0] เท่านั้น\nก่อนติดตั้ง ให้ [ส่งออกเซฟ] เก็บไว้ก่อนทุกครั้ง\nผู้ใช้ยอมรับความเสี่ยงจากการติดตั้งด้วยตัวเอง\nลิขสิทธิ์ตัวเกมเป็นของผู้พัฒนา ไฟล์นี้เป็นงานแปลของแฟน\nฉันอ่านและยอมรับกฎทั้งหมดข้างต้น",
+   "rules": "ไฟล์แปลนี้จัดทำโดย [MARSHALL2X] แจกฟรีเท่านั้น\n[ห้ามจำหน่าย] หรือเรียกเก็บเงินจากไฟล์นี้ทุกกรณี\nห้ามนำไฟล์ไปอัปโหลดต่อที่อื่นโดยไม่ได้รับอนุญาต\nห้ามแก้ไข ดัดแปลง หรือแอบอ้างเป็นผลงานของตัวเอง\nหากต้องการแชร์ ให้แชร์ [ลิงก์หน้าเว็บนี้] เท่านั้น\nใช้กับเกมเวอร์ชัน [1.7.0] , [1.9.12] , [1.9.26] , [1.9.62] เท่านั้น\nก่อนติดตั้ง ให้ [ส่งออกเซฟ] เก็บไว้ก่อนทุกครั้ง\nผู้ใช้ยอมรับความเสี่ยงจากการติดตั้งด้วยตัวเอง\nลิขสิทธิ์ตัวเกมเป็นของผู้พัฒนา ไฟล์นี้เป็นงานแปลของแฟน\nฉันอ่านและยอมรับกฎทั้งหมดข้างต้น",
    "howto": "ตัวเกมบังคับใช้ เวอชั่น 1.9.16 ให้อัพเดทตัวเกมส์ให้เป็นเวอชั่นล่าสุด ( โหลด asset เกมให้ครบ )\nโหลดเครึ่องมือ SAO UB ภาษาไทย วิธีติดตั้งอยู่ในแอพเครึ่องมือแล้ว\nหากผู้ใช้ เวอชั่นเก่ากว่านั้น จะติดตั้งไม่ได้ ตรวจสอบให้แน่ใจ เวอชั่น 1.9.16 แล้ว \nแปล ชื่อตัวละคร , สกิล , ด่านแล้ว\n77 % เหลือแปลเนื้่อเรื่องอีกราวๆ 17,000 อักษร",
    "translatorRed": false,
-   "showTranslator": true,
-   "translator": "Marshall2x"
+   "showTranslator": false,
+   "translator": "Marshall2x",
+   "errBox": true,
+   "errFx": "warn",
+   "errText": "รองรับถึงแค่ 1.9.62"
   },
   {
    "id": "game-mxemafax",

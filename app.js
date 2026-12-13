@@ -81,7 +81,7 @@
     const gap = Math.round(clamp((S.plate || {}).gap, 0, 100, 12));
     $('#nav').innerHTML = `<a class="brand" href="#/" style="gap:${gap}px">${avatarHtml(S, Math.round(clamp(S.logoSize, 50, 220, 100) * 0.36), plain)}${plateHtml(S, plain, () => nav(lastRoute))}</a>
       <nav class="tabs">${tabs.map(([k, l, h]) => `<a href="${h}" class="${here === k ? 'on' : ''}">${esc(l)}</a>`).join('')}</nav>
-      <div class="nav-r"><input class="search" id="q" type="search" placeholder="ค้นหาเกม…" value="${r.page === 'search' ? esc(r.arg) : ''}"></div>`;
+      <div class="nav-r"><input class="search" id="q" type="search" placeholder="ค้นหาเกม…" value="${r.page === 'search' ? esc(r.arg) : ''}">${window.themeMenu ? window.themeMenu() : ''}</div>`;
     document.documentElement.style.setProperty('--top', $('#nav').offsetHeight + 'px'); // a big framed picture makes the bar taller
     const q = $('#q');
     q.oninput = () => { const v = q.value.trim(); history.replaceState(null, '', v ? link('search', v) : lastPage); render(true); };
@@ -95,7 +95,7 @@
       ${p !== null && p < 100 ? `<span class="pct">แปลแล้ว ${p}%</span><span class="bar" style="width:${p}%"></span>` : ''}
       ${g.showTranslator && g.translator ? `<span class="trn${p !== null && p < 100 ? ' under' : ''}${g.translatorRed ? ' red' : ''}${g.translatorRed && g.errFx === 'warn' ? ' warn' : ''}"><i data-text="ผู้แปล ${esc(g.translator)}">ผู้แปล ${esc(g.translator)}</i></span>` : ''}
       ${g.errBox ? `<span class="errbox${g.errFx === 'warn' ? ' warn' : ''}"><i data-text="${esc(g.errText || 'ERROR')}">${esc(g.errText || 'ERROR')}</i></span>` : ''}</div></div>
-      <div class="cn">${esc(g.title)}</div><div class="cm">${n !== null ? `⬇ ${num(n)} ครั้ง` : esc(g.status || '')}</div></a>`;
+      <div class="cn"><span>${esc(g.title)}</span></div><div class="cm">${n !== null ? `⬇ ${num(n)} ครั้ง` : esc(g.status || '')}</div></a>`;
   };
   const row = (title, list) => (list.length ? `<section class="sec"><h3>${esc(title)}</h3><div class="row">${list.map(card).join('')}</div></section>` : '');
   // 3:4 covers go in their own block under the 2:3 ones; each block keeps the usual order
@@ -218,8 +218,10 @@
      visitor has clicked or pressed a key (unless they allow this site), so it starts silent there and comes on then. */
   let bgm = null;
   function music(on) {
-    if (!S.bgm) return;
-    if (!bgm) { bgm = new Audio(S.bgm); bgm.loop = true; bgm.volume = Math.max(0, Math.min(1, (S.bgmVolume == null ? 30 : S.bgmVolume) / 100)); }
+    const th = window.themeNow && window.themeNow(), src = (th && th.music) || S.bgm; // a theme brings its own song
+    if (bgm && bgm.dataset.src !== src) { bgm.pause(); bgm = null; }
+    if (!src) return;
+    if (!bgm) { const vol = th && th.music ? th.musicVolume : S.bgmVolume; bgm = new Audio(src); bgm.dataset.src = src; bgm.loop = true; bgm.volume = Math.max(0, Math.min(1, (vol == null || vol === '' ? 30 : vol) / 100)); }
     if (on) bgm.play().catch(() => {}); else bgm.pause();
   }
   // a game without a clip can have its own song: it plays while that game is open, inside the chosen range
@@ -246,7 +248,7 @@
       v.muted = true; v.play().catch(() => {}); music(true);
     });
   }
-  for (const type of ['click', 'keydown', 'touchend']) document.addEventListener(type, () => playVisible());
+  for (const type of ['click', 'keydown', 'touchend', 'themechange']) document.addEventListener(type, () => playVisible());
 
   /* ---------------- a notice to accept before going to the download page ---------------- */
   function askBeforeDownload(e) {
