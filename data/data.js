@@ -50,6 +50,46 @@ window.SITE_DATA = {
  ],
  "games": [
   {
+   "id": "game-mxliirid",
+   "title": "A College Of Thirst A Claws แปลภาษาไทย",
+   "categories": [],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-13",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [],
+   "cover": "media/1003166094-mxliixga.webp",
+   "coverRatio": "3:4"
+  },
+  {
+   "id": "game-mxlifz4y",
+   "title": "Race Of Life ACT 1 ภาษาไทย",
+   "categories": [],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-13",
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "",
+     "size": ""
+    }
+   ],
+   "shots": [],
+   "previews": [],
+   "cover": "media/1003166096-mxlig77q.webp",
+   "coverRatio": "3:4",
+   "translatorRed": true,
+   "errFx": "warn"
+  },
+  {
    "id": "game-mxgff2gw",
    "title": "ATTACK ON TITAN 3 ",
    "categories": [

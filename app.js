@@ -14,6 +14,7 @@
   const appId = (g) => (/app\/(\d+)/.exec(g.steamAppId || '') || /^\s*(\d+)\s*$/.exec(g.steamAppId || '') || [])[1] || '';
   const steamArt = (g, file) => (appId(g) ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId(g)}/${file}` : '');
   const coverOf = (g) => g.cover || steamArt(g, 'library_600x900.jpg');
+  const coverStyle = (g) => { const v = g.coverView; return v ? `transform:translateY(${clamp(v.y, -50, 50, 0)}%) scale(${clamp(v.zoom, 100, 200, 100) / 100})` : ''; };
   const bannerOf = (g) => (g.banner && !isVideo(g.banner) ? g.banner : steamArt(g, 'library_hero.jpg'));
   // the moving picture of a banner: an mp4/webm banner first, else the intro video; covers use the intro video first
   const bannerVideo = (g) => [g.banner, g.video].find(isVideo) || '';
@@ -88,8 +89,8 @@
 
   const card = (g) => {
     const cover = coverOf(g), n = gameCount(g), p = g.progress == null ? null : Math.max(0, Math.min(100, +g.progress));
-    return `<a class="card" href="${link('game', g.id)}" data-id="${esc(g.id)}"><div class="${glowClass(S, g)}"><div class="cv" style="background:${grad(g)}">
-      <div class="ph">${esc(g.title)}</div>${cover ? `<img loading="lazy" src="${safeUrl(cover)}" alt="${esc(g.title)}" onerror="this.remove()">` : ''}
+    return `<a class="card" href="${link('game', g.id)}" data-id="${esc(g.id)}"><div class="${glowClass(S, g)}"><div class="cv" style="background:${grad(g)}${g.coverRatio === '3:4' ? ';aspect-ratio:3/4' : ''}">
+      <div class="ph">${esc(g.title)}</div>${cover ? `<img loading="lazy" style="${coverStyle(g)}" src="${safeUrl(cover)}" alt="${esc(g.title)}" onerror="this.remove()">` : ''}
       ${safeUrl(g.platform) ? `<img class="plat" style="--ps:${clamp(g.platformSize, 30, 300, 100) / 100}" src="${safeUrl(g.platform)}" alt="" onerror="this.remove()">` : ''}
       ${p !== null && p < 100 ? `<span class="pct">แปลแล้ว ${p}%</span><span class="bar" style="width:${p}%"></span>` : ''}
       ${g.showTranslator && g.translator ? `<span class="trn${p !== null && p < 100 ? ' under' : ''}${g.translatorRed ? ' red' : ''}${g.translatorRed && g.errFx === 'warn' ? ' warn' : ''}"><i data-text="ผู้แปล ${esc(g.translator)}">ผู้แปล ${esc(g.translator)}</i></span>` : ''}
@@ -97,7 +98,9 @@
       <div class="cn">${esc(g.title)}</div><div class="cm">${n !== null ? `⬇ ${num(n)} ครั้ง` : esc(g.status || '')}</div></a>`;
   };
   const row = (title, list) => (list.length ? `<section class="sec"><h3>${esc(title)}</h3><div class="row">${list.map(card).join('')}</div></section>` : '');
-  const grid = (title, list) => (list.length ? `<section class="sec">${title ? `<h3>${esc(title)}</h3>` : ''}<div class="grid">${list.map(card).join('')}</div></section>` : '<div class="empty">ยังไม่มีเกมในรายการนี้</div>');
+  // 3:4 covers go in their own block under the 2:3 ones; each block keeps the usual order
+  const grids = (list) => [list.filter((g) => g.coverRatio !== '3:4'), list.filter((g) => g.coverRatio === '3:4')].filter((x) => x.length).map((x) => `<div class="grid">${x.map(card).join('')}</div>`).join('<div style="height:24px"></div>');
+  const grid = (title, list) => (list.length ? `<section class="sec">${title ? `<h3>${esc(title)}</h3>` : ''}${grids(list)}</section>` : '<div class="empty">ยังไม่มีเกมในรายการนี้</div>');
 
   function heading(current) {
     const cats = (D.categories || []).map((c) => [c, games.filter((g) => (g.categories || []).includes(c)).length]).filter((c) => c[1]);
