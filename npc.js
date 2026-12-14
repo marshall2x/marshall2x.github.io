@@ -244,15 +244,9 @@
   const remember = (closed) => { try { sessionStorage.setItem('npc', closed ? 'closed' : ''); } catch { /* no storage */ } };
   const wasClosed = () => { try { return sessionStorage.getItem('npc') === 'closed'; } catch { return false; } };
 
-  // on phones and upright windows the guide is part of the page (see mobile.css), elsewhere she floats in the corner
-  const upright = window.matchMedia('(max-width: 760px), (orientation: portrait) and (max-width: 1100px)');
+  // she floats in the corner on every screen (mobile.css makes her smaller on phones)
   let last = null;
-  function place() {
-    const slot = upright.matches ? document.querySelector('#main .page > .stats') : null;
-    box.classList.toggle('inline', !!slot);
-    if (slot) { if (slot.nextElementSibling !== box) slot.after(box); } else if (box.parentElement !== document.body) document.body.append(box);
-  }
-  upright.addEventListener('change', () => { if (last && box) place(); });
+  function place() { if (box.parentElement !== document.body) document.body.append(box); }
 
   let shown = false;
   document.addEventListener('click', (e) => {
