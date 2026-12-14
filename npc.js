@@ -214,7 +214,9 @@
     return true;
   }
   // the first words wait until he has arrived
-  const greet = (i) => { if (box.querySelector('.who') && box.classList.contains('doom') && !summoned && summon(box)) { clearTimeout(timers.next); timers.next = setTimeout(() => say(i), 4200); } else say(i); };
+  let held = null; // behind the loading screen: the entrance waits until the visitor is in
+  document.addEventListener('preloaded', () => { if (held !== null && box) greet(held); held = null; });
+  const greet = (i) => { if (window.preloading) { held = i; return; } if (box.querySelector('.who') && box.classList.contains('doom') && !summoned && summon(box)) { clearTimeout(timers.next); timers.next = setTimeout(() => say(i), 4200); } else say(i); };
 
   function build(N, name, who) {
     const el = document.createElement('aside');

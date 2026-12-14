@@ -1,0 +1,29 @@
+/* loading screen: black, profile picture and name in the middle, progress under them */
+#preloader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 24px 64px; background: #000; color: #fff; font-family: "Segoe UI", "Leelawadee UI", "TH Sarabun", sans-serif; text-align: center; transition: opacity .5s; }
+#preloader.out { opacity: 0; pointer-events: none; }
+html.loading, html.loading body { overflow: hidden; }
+/* the signboard: double white line, a bright piece in each corner */
+.pl-plate { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; width: min(600px, 100%); padding: 40px 34px 34px; border: 1px solid rgba(255,255,255,.55); border-radius: 18px; background: radial-gradient(120% 90% at 50% 0, #1b1b1b, #050505 70%); box-shadow: 0 0 34px rgba(255,255,255,.13), inset 0 0 26px rgba(255,255,255,.05); }
+.pl-plate::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; pointer-events: none; }
+.pl-plate::after { content: ""; position: absolute; inset: -5px; border: 2px solid #fff; border-radius: 22px; pointer-events: none; -webkit-clip-path: polygon(0 0, 56px 0, 56px 5px, calc(100% - 56px) 5px, calc(100% - 56px) 0, 100% 0, 100% 56px, calc(100% - 5px) 56px, calc(100% - 5px) calc(100% - 56px), 100% calc(100% - 56px), 100% 100%, calc(100% - 56px) 100%, calc(100% - 56px) calc(100% - 5px), 56px calc(100% - 5px), 56px 100%, 0 100%, 0 calc(100% - 56px), 5px calc(100% - 56px), 5px 56px, 0 56px); clip-path: polygon(0 0, 56px 0, 56px 5px, calc(100% - 56px) 5px, calc(100% - 56px) 0, 100% 0, 100% 56px, calc(100% - 5px) 56px, calc(100% - 5px) calc(100% - 56px), 100% calc(100% - 56px), 100% 100%, calc(100% - 56px) 100%, calc(100% - 56px) calc(100% - 5px), 56px calc(100% - 5px), 56px 100%, 0 100%, 0 calc(100% - 56px), 5px calc(100% - 56px), 5px 56px, 0 56px); }
+.pl-logo { width: 118px; height: 118px; flex: none; border-radius: 50%; object-fit: cover; padding: 4px; border: 2px solid #fff; box-shadow: 0 0 18px rgba(255,255,255,.45); }
+.pl-name { margin: 0; font-family: "Lobster Site", "Segoe Script", cursive; font-weight: 400; font-size: clamp(38px, 7vw, 62px); line-height: 1.15; color: transparent; background: linear-gradient(110deg, #bdbdbd 40%, #fff 50%, #bdbdbd 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 #333) drop-shadow(0 0 10px rgba(255,255,255,.35)); animation: pl-shine 2.6s linear infinite; }
+.pl-name span { display: block; font-size: .52em; letter-spacing: .18em; line-height: 1.6; color: #e8e8e8; }
+@keyframes pl-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.pl-rule { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 14px; }
+.pl-rule::before, .pl-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #fff); }
+.pl-rule::after { transform: scaleX(-1); }
+.pl-bar { width: 100%; height: 6px; border-radius: 3px; background: #262626; overflow: hidden; }
+.pl-bar i { display: block; height: 100%; width: 0; background: #fff; box-shadow: 0 0 10px #fff; transition: width .25s; }
+.pl-num { font-size: 18px; font-variant-numeric: tabular-nums; margin-top: -8px; }
+.pl-go { visibility: hidden; font: inherit; font-size: 18px; color: #fff; background: none; border: 1px solid #fff; border-radius: 999px; padding: 8px 34px; cursor: pointer; }
+.pl-go:hover, .pl-go:focus-visible { background: #fff; color: #000; }
+#preloader.ready .pl-go { visibility: visible; }
+.pl-note { position: absolute; left: 16px; right: 16px; bottom: 22px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; color: #fff; }
+.pl-note svg { width: 18px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 560px) { .pl-plate { padding: 30px 22px 26px; } .pl-logo { width: 96px; height: 96px; } }
+@media (prefers-reduced-motion: reduce) { .pl-name { animation: none; } }
+.pl-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; pointer-events: none; }
+#preloader .pl-plate { background: rgba(5,5,5,.72); }
+#preloader .pl-note { text-shadow: 0 0 4px #000, 0 0 8px #000; }
+#preloader .pl-note svg { filter: drop-shadow(0 0 3px #000); }
