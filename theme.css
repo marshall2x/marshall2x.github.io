@@ -140,3 +140,14 @@ body.th-title #nav .brand > :not(.pfp):not(.xtitle) { display: none; }
 #npc .look-l, #npc .look-r { opacity: 0; transition: opacity .12s; }
 #npc[data-look="l"] .look-l, #npc[data-look="r"] .look-r { opacity: 1; }
 body:not(.th) .guidedrop > button { font-size: 18px; white-space: nowrap; }
+
+/* switch for the background music, beside the tabs; it takes its colours from .btn, so every theme paints it */
+.tabs .bgmbtn { display: inline-flex; align-items: center; justify-content: center; padding: 4px 12px; cursor: pointer; }
+.bgmbtn svg { width: 22px; height: 22px; }
+.bgmbtn .cut { display: none; }
+.bgmbtn.off { opacity: .65; }
+.bgmbtn.off .cut { display: block; }
+
+/* an open list sits above the buttons under it (each .drop is its own layer, so lift the whole one) */
+.drop:has(> .menu.open) { position: relative; z-index: 60; }
+.drop > .menu { z-index: 60; }

@@ -73,6 +73,11 @@
   let lastPage = '#/';
 
   let lastRoute = { page: 'home', arg: '' };
+  // the visitor can switch the background music off (only that: clips, game songs and the guide's voice stay)
+  let bgmOff = false;
+  try { bgmOff = localStorage.getItem('bgmOff') === '1'; } catch { /* no storage */ }
+  const NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.2 20 2v13.6a3.2 2.7 0 1 1-1.8-2.4V7.3l-7.4 1.5v9.4A3.2 2.7 0 1 1 9 15.8z" fill="currentColor"/><path class="cut" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const bgmTitle = () => (bgmOff ? 'เปิดเพลงพื้นหลัง' : 'ปิดเพลงพื้นหลัง');
   function nav(r) {
     lastRoute = r;
     const tabs = [['home', 'หน้าแรก', '#/'], ['all', 'เกมทั้งหมด', '#/all'], ...myTabs().map((t) => ['tab/' + t.id, t.name, link('tab', t.id)])];
@@ -80,9 +85,15 @@
     const plain = (u) => (/^\s*(javascript|data|vbscript):/i.test(u) ? '' : u);
     const gap = Math.round(clamp((S.plate || {}).gap, 0, 100, 12));
     $('#nav').innerHTML = `<a class="brand" href="#/" style="gap:${gap}px">${avatarHtml(S, Math.round(clamp(S.logoSize, 50, 220, 100) * 0.36), plain)}${plateHtml(S, plain, () => nav(lastRoute))}</a>
-      <nav class="tabs">${tabs.map(([k, l, h]) => `<a href="${h}" class="${here === k ? 'on' : ''}">${esc(l)}</a>`).join('')}</nav>
+      <nav class="tabs">${tabs.map(([k, l, h]) => `<a href="${h}" class="${here === k ? 'on' : ''}">${esc(l)}</a>`).join('')}<button type="button" class="btn bgmbtn${bgmOff ? ' off' : ''}" id="bgmbtn" title="${bgmTitle()}" aria-label="${bgmTitle()}" aria-pressed="${bgmOff}">${NOTE}</button></nav>
       <div class="nav-r"><input class="search" id="q" type="search" placeholder="ค้นหาเกม…" value="${r.page === 'search' ? esc(r.arg) : ''}">${window.themeMenu ? window.themeMenu() : ''}${window.guideMenu ? window.guideMenu() : ''}</div>`;
     document.documentElement.style.setProperty('--top', $('#nav').offsetHeight + 'px'); // a big framed picture makes the bar taller
+    const mb = $('#bgmbtn');
+    mb.onclick = () => { // runs before the page-wide click handler, which then starts or stops the music
+      bgmOff = !bgmOff;
+      try { localStorage.setItem('bgmOff', bgmOff ? '1' : ''); } catch { /* no storage */ }
+      mb.classList.toggle('off', bgmOff); mb.title = bgmTitle(); mb.setAttribute('aria-label', bgmTitle()); mb.setAttribute('aria-pressed', bgmOff);
+    };
     const q = $('#q');
     q.oninput = () => { const v = q.value.trim(); history.replaceState(null, '', v ? link('search', v) : lastPage); render(true); };
   }
@@ -222,7 +233,7 @@
     if (bgm && bgm.dataset.src !== src) { bgm.pause(); bgm = null; }
     if (!src) return;
     if (!bgm) { const vol = th && th.music ? th.musicVolume : S.bgmVolume; bgm = new Audio(src); bgm.dataset.src = src; bgm.loop = true; bgm.volume = Math.max(0, Math.min(1, (vol == null || vol === '' ? 30 : vol) / 100)); }
-    if (on) bgm.play().catch(() => {}); else bgm.pause();
+    if (on && !bgmOff) bgm.play().catch(() => {}); else bgm.pause();
   }
   // a game without a clip can have its own song: it plays while that game is open, inside the chosen range
   let song = null;
