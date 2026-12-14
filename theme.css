@@ -126,7 +126,7 @@ body.th .card .cm { text-align: center; margin-top: 2px; }
 /* Lobster by Pablo Impallari, SIL Open Font License (fonts/Lobster-OFL.txt) */
 @font-face { font-family: "Lobster Site"; src: url("fonts/Lobster-Regular.ttf") format("truetype"); font-display: swap; }
 /* festive site name: red striped 3D script with a glow, rising in a wave from left to right */
-body.th-title #nav .brand > :not(.pfp):not(.xtitle) { display: none; }
+body.th-title #nav .brand > :not(.pfp):not(.xtitle):not(.xstack) { display: none; }
 .xtitle { display: inline-flex; align-items: baseline; font-family: "Lobster Site", "Segoe Script", cursive; font-weight: 400; font-size: clamp(25px, 2.9vw, 48px); line-height: 1.5; letter-spacing: 0; white-space: nowrap; }
 .xtitle > span { display: inline-block; padding: 0 .08em; margin: 0 -.08em; color: transparent; background: repeating-linear-gradient(-55deg, #e30d17 0 5px, #ff4b45 5px 9px); -webkit-background-clip: text; background-clip: text; animation: x-wave 2.6s ease-in-out infinite; filter: drop-shadow(0 -1px 0 #ffd9c8) drop-shadow(1px 1px 0 #8d0309) drop-shadow(1px 2px 0 #5c0005) drop-shadow(0 0 7px rgba(255,55,55,.85)); }
 @keyframes x-wave { 0%, 40%, 100% { transform: translateY(0); filter: drop-shadow(0 -1px 0 #ffd9c8) drop-shadow(1px 1px 0 #8d0309) drop-shadow(1px 2px 0 #5c0005) drop-shadow(0 0 7px rgba(255,55,55,.8)); }
@@ -151,3 +151,139 @@ body:not(.th) .guidedrop > button { font-size: 18px; white-space: nowrap; }
 /* an open list sits above the buttons under it (each .drop is its own layer, so lift the whole one) */
 .drop:has(> .menu.open) { position: relative; z-index: 60; }
 .drop > .menu { z-index: 60; }
+
+/* doomdays (theme.js: look 'doom') — the same system windows in pale green */
+#dsmoke { position: fixed; left: 0; right: 0; bottom: 0; height: 36vh; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 30% 95% at 50% 45%, rgba(0,0,0,.25) 40%, #000 100%); mask-image: radial-gradient(ellipse 30% 95% at 50% 45%, rgba(0,0,0,.25) 40%, #000 100%); }
+#dsmoke i { position: absolute; left: 0; bottom: 0; width: calc(100% + 1600px); height: 100%; background: url(themes/doom/smoke1.webp) repeat-x left bottom / 1600px 100%; animation: d-drift 38s linear infinite; }
+#dsmoke .s2 { background-image: url(themes/doom/smoke2.webp); height: 78%; opacity: .85; animation: d-drift 27s linear infinite reverse, d-rise 9s ease-in-out infinite alternate; }
+@keyframes d-drift { from { translate: 0 0; } to { translate: -1600px 0; } }
+@keyframes d-rise { from { transform: translateY(10%) scaleY(.92); } to { transform: translateY(-4%) scaleY(1.08); } }
+body.th.th-doom { --bg: #061108; }
+body.th.th-doom #nav { background: linear-gradient(180deg, rgba(4,18,7,.88), transparent); }
+body.th.th-doom #nav.solid { background: rgba(5,22,9,.95); box-shadow: 0 1px 0 var(--th-gold), 0 0 18px rgba(130,255,110,.35); }
+body.th.th-doom :is(.tabs a, .btn, .btn.p, .btn.dl, .drop > button, .search, .stats span, .facts div, .tags a, .round, .menu, .card .cn) {
+  color: #e6ffd9; text-shadow: 0 0 8px rgba(120,255,90,.75);
+  background: linear-gradient(var(--c), var(--c)) left top / 10px 2px, linear-gradient(var(--c), var(--c)) left top / 2px 10px,
+    linear-gradient(var(--c), var(--c)) right top / 10px 2px, linear-gradient(var(--c), var(--c)) right top / 2px 10px,
+    linear-gradient(var(--c), var(--c)) left bottom / 10px 2px, linear-gradient(var(--c), var(--c)) left bottom / 2px 10px,
+    linear-gradient(var(--c), var(--c)) right bottom / 10px 2px, linear-gradient(var(--c), var(--c)) right bottom / 2px 10px,
+    linear-gradient(180deg, color-mix(in srgb, var(--th-panel) 92%, transparent), rgba(4,20,8,.94));
+  background-repeat: no-repeat; box-shadow: inset 0 0 12px rgba(140,255,110,.28), 0 0 7px rgba(110,255,90,.35); }
+body.th.th-doom :is(.tabs a.on, .btn.p, .btn.dl) { color: #fff; box-shadow: inset 0 0 20px rgba(160,255,120,.55), 0 0 14px rgba(130,255,100,.65); }
+body.th.th-doom .search::placeholder { color: rgba(220,255,205,.65); }
+body.th.th-doom .menu a { color: #e6ffd9; } body.th.th-doom .menu a:hover { background: rgba(150,255,120,.2); }
+body.th.th-doom .menu a.on { color: var(--th-gold); }
+body.th.th-doom .badge { background: linear-gradient(180deg, #eaffd0, #8fe05a); color: #062009; box-shadow: 0 0 10px rgba(140,255,100,.8); }
+body.th.th-doom .progress { border-color: rgba(170,255,130,.55); }
+body.th.th-doom :is(.progress i, .cv .bar) { background: linear-gradient(90deg, #1f7a34, #c4ff7a); box-shadow: 0 0 8px rgba(140,255,100,.9); }
+body.th.th-doom footer { border-top-color: rgba(170,255,130,.45); }
+body.th.th-doom .modal { background: #06120a; box-shadow: 0 0 30px rgba(130,255,100,.4), 0 30px 80px rgba(0,0,0,.7); }
+body.th.th-doom .modal .ban .shade { background: linear-gradient(0deg, #06120a, transparent 55%); }
+body.th.th-doom .notice:not(.gate) .nwin, body.th.th-doom #npc .ntalk { color: #eaffdf;
+  background: repeating-linear-gradient(0deg, rgba(190,255,150,.05) 0 1px, transparent 1px 4px), radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--th-panel) 80%, transparent), transparent 75%), rgba(4,20,8,.97);
+  box-shadow: 0 0 28px rgba(130,255,100,.45), inset 0 0 28px rgba(140,255,110,.2); }
+body.th.th-doom .notice:not(.gate) :is(.nwin::before, .nwin::after), body.th.th-doom #npc .ntalk::before, body.th.th-doom #npc .ntalk::after { background: linear-gradient(90deg, #14602a, #efffd0 25%, #7fe04a 55%, #efffd0 85%, #14602a); box-shadow: 0 0 12px 2px rgba(130,255,100,.8); }
+body.th.th-doom .notice:not(.gate) :is(.nhead, .ntext, .ntext b, .nbtn, .nmark, .ntitle) { text-shadow: 0 0 10px rgba(120,255,90,.85); }
+body.th.th-doom .notice:not(.gate) :is(.nmark, .ntitle, .nbtn) { box-shadow: inset 0 0 14px rgba(140,255,110,.45); }
+body.th.th-doom .notice:not(.gate) .nbtn { color: #e6ffd9; background: linear-gradient(180deg, var(--th-panel), #04160a); }
+body.th.th-doom #npc .tname { background: #0d3a18; text-shadow: 0 0 10px #6dff5a; box-shadow: 0 0 12px rgba(130,255,100,.7); }
+body.th.th-doom #npc :is(p, p b) { text-shadow: 0 0 8px rgba(120,255,90,.7); }
+body.th.th-doom #npc .figure { filter: drop-shadow(0 0 3px rgba(200,255,170,.8)) drop-shadow(0 0 18px rgba(80,230,70,.5)); }
+body.th.th-doom #npc :is(.more, .hide) { color: #cfff9e; }
+body.th.th-doom #npc .call { background: #0d3a18; box-shadow: 0 0 14px rgba(130,255,100,.7); }
+/* game covers: a plain green ring with a running light, no snowflakes */
+body.th.th-doom .card .gframe { background: linear-gradient(160deg, color-mix(in srgb, var(--th-panel) 75%, transparent), rgba(3,16,7,.82)); box-shadow: 0 0 16px rgba(110,255,90,.45), inset 0 0 14px rgba(140,255,110,.35); }
+body.th.th-doom .card .gframe::before { background: linear-gradient(135deg, #e9ffc9, #2f8a2c 30%, #b8ff72 55%, #1d5e22 78%, #e2ffc0); }
+body.th.th-doom .card .gframe.on.run::before { background: conic-gradient(from var(--gturn), #2c7a2a 0 55%, #b8ff72 70%, #fff 76%, #b8ff72 82%, #2c7a2a 96%); }
+body.th.th-doom .card .gframe::after { display: none; }
+body.th-doom.th-title .xtitle > span { background: linear-gradient(180deg, #f2ffd8, #8ee052 55%, #3f9a2c); -webkit-background-clip: text; background-clip: text; animation-name: d-wave; filter: drop-shadow(1px 1px 0 #0b3a10) drop-shadow(1px 2px 0 #041c07) drop-shadow(0 0 7px rgba(110,255,80,.85)); }
+@keyframes d-wave { 0%, 40%, 100% { transform: translateY(0); } 20% { transform: translateY(-.2em); } }
+/* the hood and its mask */
+.pfp .xw.doom { animation: none; }
+.pfp .xw.doom > .dhood { inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 3px #d8ffb0) drop-shadow(0 0 10px rgba(90,255,70,.8)); }
+.pfp .xw.doom .dmask { position: absolute; display: block; overflow: hidden; border-radius: 50%; }
+.pfp .xw.doom .dmask img { display: block; width: 100%; height: 100%; transform: translateY(-101%); filter: drop-shadow(0 3px 0 #b8ff72); animation: d-mask 6s cubic-bezier(.6,0,.25,1) infinite; }
+@keyframes d-mask { 0%, 58% { transform: translateY(-101%); } 66%, 83% { transform: translateY(0); } 91%, 100% { transform: translateY(-101%); } }
+@keyframes d-aura { 0%, 100% { filter: drop-shadow(0 0 2px rgba(190,255,130,.9)) drop-shadow(0 0 6px rgba(90,255,70,.55)); } 50% { filter: drop-shadow(0 0 3px #d8ffb0) drop-shadow(0 0 13px rgba(90,255,70,.95)); } }
+@media (prefers-reduced-motion: reduce) { #dsmoke i, .pfp .xw.doom > .dhood, .pfp .xw.doom .dmask img { animation: none !important; } }
+@media (min-width: 761px) { body.th-wreath.th-doom #nav .brand .pfp { zoom: 1.6; } }
+#dfire { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 19; pointer-events: none; }
+
+/* Doctor Doom, the doomdays guide: waving cape (animated picture), a green aura round his outline */
+#npc.doom .who { height: calc(var(--h) * .97); width: calc(var(--h) * .97 * 796 / 809); }
+#npc.doom .ntalk { margin-right: -6px; }
+body.th.th-doom #npc.doom .figure { animation: xg-float 3.6s ease-in-out infinite; }
+@keyframes d-guide { 0%, 100% { filter: drop-shadow(0 0 3px rgba(190,255,130,.95)) drop-shadow(0 0 12px rgba(100,220,70,.55)); } 50% { filter: drop-shadow(0 0 5px #d4ffa8) drop-shadow(0 0 26px rgba(100,240,70,.9)); } }
+@media (max-width: 760px) { #npc.doom .ntalk { width: 48vw; } }
+
+/* doomdays: the guide picker sealed with glowing chains */
+.guidedrop.sealed { position: relative; }
+.sealed .seal-fire { position: absolute; pointer-events: none; }
+/* both buttons the same size in this theme, so the chains stay inside a box that matches the one above */
+body.th-doom .themedrop > button { width: 152px; height: 36px; padding: 0 4px; font-size: 16px; overflow: hidden; }
+.guidedrop.sealed > button { cursor: not-allowed; filter: brightness(.65) saturate(.8); }
+.sealed .seal { position: absolute; pointer-events: none; }
+.sealed .seal { inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 3px rgba(190,255,130,.9)); }
+.seal .edge { fill: none; stroke: #0d2a10; stroke-linecap: round; }
+.seal .link { fill: none; stroke: #b9ee93; stroke-linecap: round; }
+.seal .shine { fill: none; stroke: #fff; stroke-linecap: round; opacity: 0; animation: d-shine 2.4s linear infinite; }
+.seal .sway { animation: d-sway 3.2s ease-in-out infinite alternate; }
+.sealed.rattle { animation: d-rattle .55s ease-out; }
+.sealed.rattle .seal { animation: d-flash .55s ease-out; }
+@keyframes d-seal { 0%, 100% { filter: drop-shadow(0 0 2px rgba(170,255,120,.8)) drop-shadow(0 0 5px rgba(100,230,70,.5)); } 50% { filter: drop-shadow(0 0 4px #d4ffa8) drop-shadow(0 0 11px rgba(100,240,70,.9)); } }
+@keyframes d-shine { 0% { opacity: 0; } 8% { opacity: .95; } 20%, 100% { opacity: 0; } }
+@keyframes d-sway { from { transform: translateY(-.7px); } to { transform: translateY(.7px); } }
+@keyframes d-rattle { 0%, 100% { translate: 0 0; } 15% { translate: -6px 1px; } 30% { translate: 5px -1px; } 45% { translate: -4px 0; } 60% { translate: 3px 0; } 80% { translate: -1px 0; } }
+@keyframes d-flash { 0% { filter: brightness(2.2) drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #9dff6a); } 100% { filter: brightness(1) drop-shadow(0 0 3px rgba(170,255,120,.8)); } }
+@media (prefers-reduced-motion: reduce) { .sealed .seal, .seal .sway, .seal .shine { animation: none !important; } }
+
+/* Doom's entrance: portal, then a white light from head to foot */
+#npc.arriving { animation: none; }
+#npc.arriving .figure { visibility: hidden; }
+#npc.arriving .ntalk, #npc.arriving small { opacity: 0; pointer-events: none; }
+#npc .portal { position: absolute; left: 50%; top: 46%; width: 170%; max-width: none; transform: translate(-50%, -50%); pointer-events: none; }
+body.th.th-doom #npc.doom.summon .figure { visibility: visible; animation: xg-float 3.6s ease-in-out infinite, d-reveal 1.4s linear 2.5s both; }
+#npc .dflash { position: absolute; inset: 0; pointer-events: none; opacity: 0; -webkit-mask: url(guides/doom/white.webp) 0 0 / 100% 100%; mask: url(guides/doom/white.webp) 0 0 / 100% 100%;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.5) 55%, #fff 88%, transparent) no-repeat; background-size: 100% 34%; }
+#npc.summon .dflash { animation: d-flashdown 1.55s linear 2.45s both; }
+#npc.summon .ntalk, #npc.summon small { animation: d-late .35s ease-out 3.9s both; }
+@keyframes d-reveal { from { clip-path: inset(-40px -40px 100% -40px); } to { clip-path: inset(-40px -40px -40px -40px); } }
+@keyframes d-flashdown { 0% { opacity: 1; background-position: 0 -45%; } 90% { opacity: 1; background-position: 0 145%; } 100% { opacity: 0; background-position: 0 145%; } }
+@keyframes d-late { from { opacity: 0; } to { opacity: 1; } }
+
+/* comic frame: it lies over the edge of the cover (--l --t --w --h is where the cover sits); the whole frame glows, the cover does not */
+.cv.comic { aspect-ratio: .62 !important; background: transparent !important; border-radius: 6px; --l: 6.13%; --t: 14%; --w: 87.74%; --h: 81.6%; --wn: .877; box-shadow: 0 0 12px 2px rgba(130,255,100,.7), 0 5px 12px rgba(0,0,0,.55) !important; }
+.cv.comic > :is(img:not(.plat):not(.cframe), video, .ph) { inset: auto; left: var(--l); top: var(--t); width: var(--w); height: var(--h); }
+.cv.comic > img.cframe { inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 1; pointer-events: none; }
+.cv.comic > img:not(.plat):not(.cframe), .cv.comic > video { object-position: center top; }
+.cv.comic > img.plat { left: 3%; top: 2.5%; width: calc(17% * var(--ps, 1)); }
+.cv.comic > :is(.pct, .trn) { top: calc(var(--t) + 6px); right: calc(100% - var(--l) - var(--w) + 4px); max-width: var(--w); }
+.cv.comic > .trn.under { top: calc(var(--t) + 34px); }
+.cv.comic > .errbox { left: calc(var(--l) + 4%); right: calc(100% - var(--l) - var(--w) + 4%); bottom: calc(100% - var(--t) - var(--h) + 7%); }
+.cv.comic > .bar { left: var(--l); bottom: calc(100% - var(--t) - var(--h)); transform: scaleX(var(--wn)); transform-origin: left; }
+.cv.comic > .cshine { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  -webkit-mask: url(themes/doom/border-doom.webp) center / 100% 100% no-repeat; mask: url(themes/doom/border-doom.webp) center / 100% 100% no-repeat; }
+.cv.comic > .cshine::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translateX(-120%);
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); }
+.cv.comic.seen > .cshine::before { animation: c-gleam 3.6s linear infinite; }
+@keyframes c-gleam { 0%, 30% { transform: translateX(-120%); } 70%, 100% { transform: translateX(120%); } }
+body.th .card .gframe.nogf { padding: 0; background: none !important; box-shadow: none !important; border: 0; }
+body.th .card .gframe.nogf::before, body.th .card .gframe.nogf::after { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .cv.comic > .cshine::before { animation: none !important; } }
+
+/* doomdays home: Doom's picture with thin mist over it, the film's logo on the left */
+.doomhero .art { left: 22%; width: 78%; object-position: center top; -webkit-mask: linear-gradient(90deg, transparent, #000 22%); mask: linear-gradient(90deg, transparent, #000 22%); }
+.doomhero .logo-art { height: auto; width: min(540px, 80vw); }
+.doomhero .mist { position: absolute; left: 0; bottom: 0; width: calc(100% + 1600px); height: 70%; pointer-events: none; opacity: .3; background: url(themes/doom/smoke1.webp) repeat-x left bottom / 1600px 100%; animation: d-drift 55s linear infinite; }
+.doomhero .mist.m2 { height: 100%; opacity: .16; background-image: url(themes/doom/smoke2.webp); animation: d-drift 41s linear infinite reverse; }
+@media (max-width: 760px) { .doomhero .art { left: 0; width: 100%; -webkit-mask: none; mask: none; } .hero.doomhero .logo-art { max-height: 140px; width: auto; max-width: 82%; } }
+@media (prefers-reduced-motion: reduce) { .doomhero .mist { animation: none; } }
+/* doomdays: a still picture where the lower video banners were, shown whole */
+.doomshow { position: relative; overflow: hidden; width: 100%; margin: 14px 0 0; border-top: 1px solid #8ee052; border-bottom: 1px solid #8ee052; box-shadow: 0 0 18px rgba(130,255,100,.55); }
+.doomshow img { display: block; width: 100%; height: auto; }
+.doomshow .mist { position: absolute; left: 0; bottom: 0; width: calc(100% + 1600px); height: 45%; pointer-events: none; opacity: .22; background: url(themes/doom/smoke1.webp) repeat-x left bottom / 1600px 100%; animation: d-drift 55s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .doomshow .mist { animation: none; } }
+.xstack { display: inline-flex; flex-direction: column; align-items: center; min-width: 0; }
+.xstack > .xtitle { line-height: 1.25; }
+.xstack > .xtitle.xsub { font-size: clamp(15px, 1.65vw, 28px); line-height: 1.4; }

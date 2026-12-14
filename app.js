@@ -137,13 +137,21 @@
       ${g.logo ? `<img class="logo-art" style="${logoStyle(g)}" src="${safeUrl(g.logo)}" alt="${esc(g.title)}">` : `<h2>${esc(g.title)}</h2>`}<p>${esc(g.desc)}</p>
       <div class="acts"><a class="btn p" href="${link('game', g.id)}">⬇ ดาวน์โหลดแปลไทย</a><a class="btn" href="${link('game', g.id)}">ⓘ ข้อมูลเพิ่มเติม</a></div></div></div>`;
 
+  // doomdays shows one still picture of Doom at the top instead of the game videos
+  const doomLook = () => { const th = window.themeNow && window.themeNow(); return !!th && th.look === 'doom'; };
+  const doomHero = (g) => `<div class="hero doomhero"><div class="stage"><img class="art" src="themes/doom/hero.webp" alt=""><i class="mist"></i><i class="mist m2"></i></div><div class="shade"></div>
+      <div class="in"><img class="logo-art" src="themes/doom/logo.webp" alt="Avengers Doomsday"><p>${esc(g.desc)}</p></div></div>`;
+  document.addEventListener('themechange', () => { if (/^#?\/?$/.test(shown || '')) { setMain(homeHtml() + footer()); playVisible(); } });
+
   function homeHtml() {
     if (!games.length) return '<div class="page"><div class="empty">ยังไม่มีเกม — เปิดตัวแก้ไขเพื่อเพิ่มเกมแรก</div></div>';
     const f = games.find((g) => g.id === S.featured) || [...games].sort(byDate)[0];
-    let h = `${spotlight(f, 'hv', 'แนะนำ')}<div class="after">${stats()}`;
+    const doom = doomLook();
+    let h = `${doom ? doomHero(f) : spotlight(f, 'hv', 'แนะนำ')}<div class="after">${stats()}`;
     h += row('อัปเดตล่าสุด', [...games].sort(byDate).slice(0, 20));
     h += '<div class="sec-more" style="padding:0 16px"><a class="btn more-all" href="#/all">ดูเกมทั้งหมด ▸</a></div>';
-    h += pick(S.showcase).map((g, i) => spotlight(g, 'sv' + i, 'น่าเล่น', 'show')).join('');
+    h += doom ? '<div class="doomshow"><img src="themes/doom/show.webp" alt="Scarlet Witch" loading="lazy"><i class="mist"></i></div>'
+      : pick(S.showcase).map((g, i) => spotlight(g, 'sv' + i, 'น่าเล่น', 'show')).join('');
     return h + '</div>';
   }
   const listPage = (title, list, current) => `<div class="page">${heading(current)}${stats()}${grid(title, list)}</div>`;

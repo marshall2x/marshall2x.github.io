@@ -48,7 +48,7 @@
     if (picture && picture.complete && picture.naturalWidth) {
       const k = Math.max(w / picture.naturalWidth, h / picture.naturalHeight);
       x.drawImage(picture, (w - picture.naturalWidth * k) / 2, (h - picture.naturalHeight * k) / 2, picture.naturalWidth * k, picture.naturalHeight * k);
-      x.fillStyle = 'rgba(3,12,18,.35)'; x.fillRect(0, 0, w, h);
+      x.fillStyle = t.look === 'doom' ? 'rgba(2,12,4,.22)' : 'rgba(3,12,18,.35)'; x.fillRect(0, 0, w, h);
     } else {
       const g = x.createRadialGradient(w * 0.62, h * 0.42, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
       g.addColorStop(0, '#17606a'); g.addColorStop(0.45, '#0b2f3c'); g.addColorStop(1, '#030b14');
@@ -73,7 +73,7 @@
       for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5 - Math.PI / 2, r = th * (i % 2 ? 0.018 : 0.045); x.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
       x.closePath(); x.fill(); x.setTransform(1, 0, 0, 1, 0, 0);
     }
-    for (let i = 0; i < 85; i++) bokeh.push({ x: rnd() * w, y: rnd() * h * 0.88, r: 3 + rnd() * rnd() * 24, img: rnd() < 0.55 ? warm : rnd() < 0.6 ? teal : white, a: 0.12 + rnd() * 0.4, s: 0.2 + rnd() * 0.8, o: rnd() * 6.3 });
+    for (let i = 0; i < (t.look === 'doom' ? 0 : 85); i++) bokeh.push({ x: rnd() * w, y: rnd() * h * 0.88, r: 3 + rnd() * rnd() * 24, img: rnd() < 0.55 ? warm : rnd() < 0.6 ? teal : white, a: 0.12 + rnd() * 0.4, s: 0.2 + rnd() * 0.8, o: rnd() * 6.3 });
   }
   function paintBg(now) {
     if (!base) return;
@@ -100,7 +100,7 @@
   function tick(now) {
     frame = requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-    if (now - lastBg > 90) { lastBg = now; paintBg(now); }
+    if ((bokeh.length || lights.length) && now - lastBg > 90) { lastBg = now; paintBg(now); }
     const x = snow.getContext('2d');
     x.clearRect(0, 0, innerWidth, innerHeight);
     for (const f of flakes) {
@@ -146,7 +146,8 @@
     const old = pfp.querySelector('.xw');
     if (old) old.remove();
     pfp.style.margin = '';
-    if (on) {
+    if (on && t.look === 'doom') hood(pfp);
+    else if (on) {
       const face = pfp.querySelector('.face'), d = face.offsetWidth || pfp.offsetWidth, w = (d * 949) / 420, h = (w * 900) / 949;
       const cx = face.offsetLeft + face.offsetWidth / 2, cy = face.offsetTop + face.offsetHeight / 2;
       const left = cx - (475 / 949) * w, top = cy - (410 / 900) * h;
@@ -160,13 +161,98 @@
     }
     root.style.setProperty('--top', document.getElementById('nav').offsetHeight + 'px');
   }
+  /* doomdays: a hood round the profile picture, and every few seconds a mask slides down over it */
+  function hood(pfp) {
+    const face = pfp.querySelector('.face'), d = face.offsetWidth || pfp.offsetWidth, k = d / 280; // 284px hole on the drawing, overlapped a touch
+    const w = 628 * k, h = 592 * k, cx = face.offsetLeft + face.offsetWidth / 2, cy = face.offsetTop + face.offsetHeight / 2;
+    const left = cx - 314 * k, top = cy - 316 * k;
+    const el = document.createElement('span');
+    el.className = 'xw doom'; el.style.cssText = `left:${left}px;top:${top}px;width:${w}px;height:${h}px`;
+    el.innerHTML = `<span class="dmask" style="left:${cx - left - d / 2}px;top:${cy - top - d / 2}px;width:${d}px;height:${d}px"><img src="themes/doom/mask.webp" alt=""></span><img class="dhood" src="themes/doom/hood.webp" alt="">`;
+    pfp.append(el);
+    pfp.style.margin = `${Math.max(0, -top)}px ${Math.max(0, left + w - pfp.offsetWidth)}px ${Math.max(0, top + h - pfp.offsetHeight)}px ${Math.max(0, -left)}px`;
+  }
+  // green smoke drifting along the bottom of the page, behind everything on it
+  function smoke(on) {
+    let el = document.getElementById('dsmoke');
+    if (!on) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement('div'); el.id = 'dsmoke'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<i class="s1"></i><i class="s2"></i>';
+    document.body.append(el);
+  }
+  // green plasma fire licking inwards from all four edges of the window (WebGL; only the edge strips are shaded)
+  let fire = null;
+  const FIRE = `precision mediump float;
+uniform vec2 res; uniform float t, size;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p) { float v = 0.0, a = 0.55; for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + 17.7; a *= 0.5; } return v; }
+// u: along the edge, v: distance in from it, both in flame sizes
+float flame(float u, float v) {
+  float warp = fbm(vec2(u * 1.3, v * 1.2 - t * 1.1));
+  float n = fbm(vec2(u * 2.3 + warp * 1.6 + sin(t * 0.7 + v * 2.0) * 0.25, v * 1.9 - t * 2.1));
+  float tall = 0.3 + 1.1 * pow(noise(vec2(u * 0.9 - t * 0.55, t * 0.8)), 1.5);
+  return clamp(1.0 - v / tall + (n - 0.55) * 1.9, 0.0, 1.0) * (1.0 - smoothstep(1.3, 1.8, v));
+}
+void main() {
+  vec2 p = gl_FragCoord.xy / size, r = res / size;
+  float f = max(max(flame(p.x, p.y), flame(p.x + 31.0, r.y - p.y)), max(flame(p.y + 67.0, p.x), flame(p.y + 101.0, r.x - p.x)));
+  float d = min(min(p.x, r.x - p.x), min(p.y, r.y - p.y));
+  vec3 col = mix(vec3(0.07, 0.19, 0.09), vec3(0.3, 0.5, 0.24), smoothstep(0.05, 0.45, f));
+  col = mix(col, vec3(0.56, 0.74, 0.42), smoothstep(0.45, 0.75, f));
+  col = mix(col, vec3(0.82, 0.91, 0.69), smoothstep(0.84, 1.0, f));
+  float a = smoothstep(0.02, 0.5, f) * 0.85;
+  float rim = exp(-d * 7.0) * (0.7 + 0.3 * noise(vec2((p.x + p.y) * 3.0, t * 5.0)));
+  col = mix(col, vec3(0.66, 0.82, 0.5), rim); a = max(a, rim);
+  float m1 = fbm(vec2(p.x * 0.75 - t * 0.22, p.y * 0.75 - t * 0.12));
+  float m2 = fbm(vec2(p.x * 0.75 + t * 0.17 + 9.0, p.y * 0.75 + t * 0.08));
+  float haze = (1.0 - smoothstep(0.4, 3.2, d)) * smoothstep(0.3, 0.75, (m1 + m2) * 0.5) * 0.42;
+  gl_FragColor = vec4(col * a + vec3(0.56, 0.7, 0.5) * haze * (1.0 - a), a + haze * (1.0 - a));
+}`;
+  function flames(on) {
+    if (!on) { if (fire) { cancelAnimationFrame(fire.frame); fire.el.remove(); fire = null; } return; }
+    if (fire) return;
+    const el = document.createElement('canvas'); el.id = 'dfire'; el.setAttribute('aria-hidden', 'true');
+    const gl = el.getContext('webgl');
+    if (!gl) return;
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0, 1); }'], [gl.FRAGMENT_SHADER, FIRE]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
+    }
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const u = (n) => gl.getUniformLocation(prog, n), res = u('res'), time = u('t'), size = u('size');
+    const state = fire = { el, frame: 0 };
+    document.body.append(el);
+    let shown = 0;
+    const draw = (now) => {
+      if (!still) state.frame = requestAnimationFrame(draw);
+      if (now - shown < 48 && !still) return;
+      shown = now;
+      const R = 0.5, w = Math.round(innerWidth * R), h = Math.round(innerHeight * R), S = Math.max(30, Math.min(62, Math.min(innerWidth, innerHeight) * 0.068)) * R, band = Math.ceil(S * 3.3);
+      if (el.width !== w || el.height !== h) { el.width = w; el.height = h; gl.viewport(0, 0, w, h); }
+      gl.uniform2f(res, w, h); gl.uniform1f(time, (now / 1000) % 600); gl.uniform1f(size, S);
+      gl.enable(gl.SCISSOR_TEST);
+      for (const [x, y, sw, sh] of [[0, 0, w, band], [0, h - band, w, band], [0, band, band, h - band * 2], [w - band, band, band, h - band * 2]]) {
+        gl.scissor(x, y, Math.max(0, sw), Math.max(0, sh)); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+    draw(performance.now());
+    if (still) addEventListener('resize', () => { if (fire === state) draw(performance.now()); });
+  }
   /* the site name in festive lettering, a wave running left to right, in place of the colourful plate */
   const fonts = new Map();
   function title() {
     const brand = document.querySelector('#nav .brand'), t = find(current), on = !!t && t.titleOn !== false;
     document.body.classList.toggle('th-title', on);
     if (!brand) return;
-    const old = brand.querySelector('.xtitle');
+    const old = brand.querySelector('.xstack, .xtitle');
     if (old) old.remove();
     if (on) {
       const text = String(t.title || (S.plate || {}).text || S.name || 'Marshall2x').slice(0, 40);
@@ -182,7 +268,12 @@
         }
         el.style.fontFamily = `"${fonts.get(t.titleFont)}", "Segoe Script", cursive`;
       }
-      brand.append(el);
+      if (t.look === 'doom') { // a second line under the name, in the same lettering and wave
+        const more = 'Will Return Again in DoomDays', stack = document.createElement('span'), sub = el.cloneNode(false);
+        stack.className = 'xstack'; sub.classList.add('xsub'); sub.setAttribute('aria-label', more);
+        sub.innerHTML = [...more].map((c, i) => `<span aria-hidden="true" style="animation-delay:${(i * 0.09).toFixed(2)}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+        stack.append(el, sub); brand.append(stack);
+      } else brand.append(el);
     }
     root.style.setProperty('--top', document.getElementById('nav').offsetHeight + 'px');
   }
@@ -197,6 +288,9 @@
     cancelAnimationFrame(frame); frame = 0;
     if (accentBefore === null) accentBefore = root.style.getPropertyValue('--accent');
     document.body.classList.toggle('th', !!t);
+    document.body.classList.toggle('th-doom', !!t && t.look === 'doom');
+    smoke(!!t && t.look === 'doom');
+    flames(!!t && t.look === 'doom');
     pageFrame(!!t && t.pageFrame !== false);
     document.body.classList.toggle('th-frame', !!t && t.pageFrame !== false);
     wreath();
@@ -221,7 +315,7 @@
     picture = null;
     if (t.bgImage) { picture = new Image(); picture.onload = () => { paintBase(); paintBg(performance.now()); }; picture.src = t.bgImage; }
     paintBase(); makeFlakes(); paintBg(performance.now());
-    if (!still) { last = 0; frame = requestAnimationFrame(tick); }
+    if (!still && (flakes.length || bokeh.length || lights.length)) { last = 0; frame = requestAnimationFrame(tick); }
   }
   let timer = 0;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (find(current)) { paintBase(); makeFlakes(); paintBg(performance.now()); } }, 200); });
@@ -252,4 +346,39 @@
   });
 
   apply();
+})();
+
+/* a comic-book frame over every cover (doomdays) */
+(() => {
+  let off = false; // the visitor's own choice, remembered
+  try { off = localStorage.getItem('comicOff') === '1'; } catch { /* no storage */ }
+  // the switch sits after the music button, only while doomdays is on
+  function button(doom) {
+    const bar = document.querySelector('.tabs'); let b = document.getElementById('framebtn');
+    if (!doom || !bar) { if (b) b.remove(); return; }
+    if (b) return;
+    b = document.createElement('button'); b.type = 'button'; b.id = 'framebtn'; b.innerHTML = 'เปิด/ปิด <b>กรอบ</b>';
+    const paint = () => { b.className = `btn framebtn${off ? ' off' : ''}`; b.title = off ? 'เปิดกรอบปกเกม' : 'ปิดกรอบปกเกม'; b.setAttribute('aria-pressed', !off); };
+    b.onclick = () => { off = !off; try { localStorage.setItem('comicOff', off ? '1' : ''); } catch { /* no storage */ } paint(); dress(); };
+    paint(); bar.append(b);
+  }
+  const seen = new IntersectionObserver((list) => { for (const e of list) e.target.classList.toggle('seen', e.isIntersecting); });
+  function dress() {
+    const th = window.themeNow && window.themeNow(), doom = !!th && th.look === 'doom', on = doom && !off;
+    button(doom);
+    document.body.classList.toggle('comics', on);
+    document.querySelectorAll('#main .card .cv').forEach((cv, i) => {
+      if (on === cv.classList.contains('comic')) return;
+      cv.parentElement.classList.toggle('nogf', on);
+      if (!on) { cv.classList.remove('comic'); cv.querySelectorAll('.cframe, .cshine').forEach((x) => x.remove()); return; }
+      cv.classList.add('comic');
+      const frame = document.createElement('img'); frame.className = 'cframe'; frame.alt = ''; frame.src = 'themes/doom/border-doom.webp';
+      const shine = document.createElement('span'); shine.className = 'cshine'; shine.style.animationDelay = `${-(i % 6) * 0.7}s`;
+      cv.append(frame, shine);
+      seen.observe(cv);
+    });
+  }
+  new MutationObserver(dress).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('themechange', dress);
+  dress();
 })();

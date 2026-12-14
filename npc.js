@@ -19,7 +19,71 @@
     return all;
   }
   const chosen = () => { try { return localStorage.getItem('guide') || ''; } catch { return ''; } };
+  // Doctor Doom belongs to the doomdays theme: he is not in the list, and while that theme is on nobody else can be picked
+  const DOOM = { id: 'doom', name: 'ดร.ดูม', credit: '', dir: 'guides/doom', cls: 'doom', layers: ['body', 'blink'] };
+  // his words: S.doom {name,text,voices}, edited in the admin page. Until then: his own three lines (plus any further shared ones) in a man's speech
+  function doom(S) {
+    const D = S.doom || {}, shared = String((S.npc && S.npc.text) || DEFAULT.text).replace(/นะคะ/g, 'นะครับ').replace(/ค่ะ|คะ/g, 'ครับ');
+    const rest = shared.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).slice(3);
+    return { ...DOOM, name: D.name || DOOM.name, script: D.text || ['มาแล้วรึ! ขอต้อนรับสู่ปราสาทของอักษรโบราณของ [ ดูม ]', 'จงเลือกสิ่งที่เจ้าแสวงหาและกด [ ดาวน์โหลด ]', 'อย่านำผลงานนี้ไปเผยแพร่ต่อ ไม่งั้นจะสาป!!', ...rest].join('\n\n'), voices: D.voices || ['guides/doom/hello.mp3', 'guides/doom/line2.mp3', 'guides/doom/line3.mp3'] };
+  }
+  window.doomGuide = doom;
+  const locked = () => { const th = window.themeNow && window.themeNow(); return !!th && th.look === 'doom'; };
+  // the chains that seal the picker while Doom is on duty (decoration only)
+  function seal() {
+    const chain = (x1, y1, x2, y2) => {
+      const len = Math.hypot(x2 - x1, y2 - y1), turn = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI, n = Math.round(len / 11);
+      const links = Array.from({ length: n + 1 }, (_, i) => {
+        const x = (len * i) / n;
+        const shape = (cls, w) => (i % 2 ? `<path class="${cls}" d="M${x - 6} 0H${x + 6}" stroke-width="${w + 0.6}"/>` : `<rect class="${cls}" x="${x - 7}" y="-4" width="14" height="8" rx="4" stroke-width="${w}"/>`);
+        return shape('edge', 4) + shape('link', 2) + shape('shine', 1).replace('class="shine"', `class="shine" style="animation-delay:${(i * 0.09).toFixed(2)}s"`);
+      }).join('');
+      return `<g transform="translate(${x1} ${y1}) rotate(${turn})"><g class="sway">${links}</g></g>`;
+    };
+    return `<svg class="seal" viewBox="0 0 150 34" aria-hidden="true">${chain(-4, 5, 154, 29)}${chain(-4, 29, 154, 5)}</svg><canvas class="seal-fire" aria-hidden="true"></canvas>`;
+  }
+  // fire running round the sealed button: two long flames chasing each other along its edge
+  // (drawn straight from the clock, so it looks the same at any frame rate)
+  (() => {
+    let drawn = 0;
+    const M = 14, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = (now) => {
+      requestAnimationFrame(tick);
+      if (performance.now() - drawn < 40) return; // 25 pictures a second is plenty
+      drawn = performance.now();
+      const el = document.querySelector('.guidedrop.sealed .seal-fire');
+      if (!el || calm) return;
+      const w = el.parentElement.offsetWidth, h = el.parentElement.offsetHeight;
+      if (!w) return;
+      const k = Math.min(2, devicePixelRatio || 1);
+      if (el.width !== Math.round((w + M * 2) * k)) {
+        el.width = Math.round((w + M * 2) * k); el.height = Math.round((h + M * 2) * k);
+        el.style.cssText = `left:${-M}px;top:${-M}px;width:${w + M * 2}px;height:${h + M * 2}px`;
+      }
+      const loop = 2 * (w + h), t = now / 1000;
+      const along = (d) => { d = ((d % loop) + loop) % loop; return d < w ? [d, 0] : d < w + h ? [w, d - w] : d < 2 * w + h ? [w - (d - w - h), h] : [0, h - (d - 2 * w - h)]; };
+      const x = el.getContext('2d');
+      x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, w + M * 2, h + M * 2);
+      const tongue = (d, r, rise, color, alpha) => {
+        const [px, py] = along(d);
+        x.save(); x.translate(M + px, M + py - rise); x.scale(1, 1.15);
+        const g = x.createRadialGradient(0, 0, 0, 0, 0, r);
+        g.addColorStop(0, `rgba(${color},${alpha})`); g.addColorStop(0.5, `rgba(${color},${alpha * 0.6})`); g.addColorStop(1, `rgba(${color},0)`);
+        x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 6.3); x.fill(); x.restore();
+      };
+      x.strokeStyle = 'rgba(140,200,100,.45)'; x.lineWidth = 1; x.strokeRect(M, M, w, h);
+      const head = (t / 2.6) * loop;
+      for (const start of [head, head + loop / 2]) {
+        for (let i = 39; i >= 0; i--) { // tail first, bright head on top
+          const q = i / 40, lick = Math.sin(t * 17 - i * 0.9);
+          tongue(start - q * loop * 0.3, (3.6 - 2.4 * q) * (1 + 0.2 * lick), q * 1.5 * Math.max(0, lick), q < 0.14 ? '200,238,150' : q < 0.5 ? '112,188,70' : '52,122,46', 0.95 * (1 - q * 0.7));
+        }
+      }
+    };
+    requestAnimationFrame(tick);
+  })();
   function current(S) {
+    if (locked()) return doom(S);
     const all = guides(S), th = window.themeNow && window.themeNow();
     const pick = window.themeNow ? chosen() : 'cha'; // the editor previews the standard one
     return all.find((g) => g.id === pick) || all.find((g) => g.id === (th && th.guide !== false ? 'queen' : 'cha')) || all[0];
@@ -27,6 +91,7 @@
   window.guideMenu = () => {
     const S = (window.SITE_DATA || {}).site || {};
     if ((S.npc || {}).on === false) return '';
+    if (locked()) return `<div class="drop themedrop guidedrop sealed" title="ผนึกไว้โดย ดร.ดูม"><button type="button" id="guidebtn" aria-disabled="true">✦ เปลี่ยนผู้ช่วยนำทาง ▾</button>${seal()}</div>`;
     const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const on = current(S).id;
     return `<div class="drop themedrop guidedrop"><button type="button" id="guidebtn">✦ เปลี่ยนผู้ช่วยนำทาง ▾</button><div class="menu" id="guides">${guides(S).map((g) => `<a href="#" data-guide="${g.id}" class="${g.id === on ? 'on' : ''}">${esc(g.name)}</a>`).join('')}</div></div>`;
@@ -39,7 +104,7 @@
   let voices = [], voice = null, waiting = null;
   let intro = true; // the first read-through: messages follow each other by themselves
   const hush = () => { waiting = null; if (!voice) return; const v = voice; voice = null; v.onended = null; v.pause(); };
-  const stop = () => { hush(); clearInterval(timers.type); clearTimeout(timers.look); clearTimeout(timers.blink); clearTimeout(timers.next); typing = false; };
+  const stop = () => { quiet(); hush(); clearInterval(timers.type); clearTimeout(timers.look); clearTimeout(timers.blink); clearTimeout(timers.next); typing = false; };
   // browsers hold sound back until the visitor touches the page: speak the waiting line then
   for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, (e) => {
     if (waiting === null || !box || box.classList.contains('closed') || (e.target.closest && e.target.closest('#npc'))) return;
@@ -122,13 +187,42 @@
     });
   }
 
+  // Doom arrives through a portal (guides/doom/portal.webp), then a white light draws him from the head down.
+  // Plays when he first turns up after opening the page or picking the theme, and when he is called back.
+  let summoned = false, clip = null, whoosh = null;
+  const quiet = () => { if (whoosh) { whoosh.pause(); whoosh = null; } };
+  function summon(el) {
+    summoned = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    const who = el.querySelector('.who');
+    who.querySelectorAll('.portal, .dflash').forEach((x) => x.remove());
+    el.classList.remove('summon'); el.classList.add('arriving');
+    const portal = document.createElement('img'); portal.className = 'portal'; portal.alt = '';
+    const flash = document.createElement('i'); flash.className = 'dflash';
+    clip = clip || fetch('guides/doom/portal.webp').then((r) => { if (!r.ok) throw new Error(); return r.blob(); });
+    clip.then((blob) => {
+      const url = URL.createObjectURL(blob); // a fresh address makes the animation start from its first frame
+      portal.onload = () => {
+        el.classList.add('summon');
+        quiet(); // the portal's own sound, fading as he arrives (silent if the browser still holds sound back)
+        whoosh = new Audio('guides/doom/portal.mp3'); whoosh.play().catch(() => {});
+        setTimeout(() => { portal.remove(); URL.revokeObjectURL(url); }, 4000);
+        setTimeout(() => { el.classList.remove('arriving', 'summon'); flash.remove(); }, 4500);
+      };
+      portal.src = url; who.prepend(portal); who.append(flash);
+    }).catch(() => { clip = null; el.classList.remove('arriving'); });
+    return true;
+  }
+  // the first words wait until he has arrived
+  const greet = (i) => { if (box.querySelector('.who') && box.classList.contains('doom') && !summoned && summon(box)) { clearTimeout(timers.next); timers.next = setTimeout(() => say(i), 4200); } else say(i); };
+
   function build(N, name, who) {
     const el = document.createElement('aside');
     el.id = 'npc';
     if (who.cls) el.className = who.cls;
     el.style.setProperty('--npc', Math.min(180, Math.max(50, +N.size || 100)) / 100);
     el.innerHTML = `<div class="ntalk" role="button" tabindex="0" title="คลิกเพื่อดูข้อความถัดไป"><span class="tname"></span><p></p><i class="more">▼</i><button type="button" class="hide" title="ซ่อน">✕</button></div>
-      <div class="who"><div class="figure">${['body', ...(who.look ? ['look-l', 'look-r'] : []), 'mouth-half', 'mouth-open', 'blink'].map((x) => `<img class="${x}" src="${who.dir}/${x}.webp" alt="" draggable="false">`).join('')}</div><small></small></div>
+      <div class="who"><div class="figure">${(who.layers || ['body', ...(who.look ? ['look-l', 'look-r'] : []), 'mouth-half', 'mouth-open', 'blink']).map((x) => `<img class="${x}" src="${who.dir}/${x}.webp" alt="" draggable="false">`).join('')}</div><small></small></div>
       <button type="button" class="call"></button>`;
     el.querySelector('.tname').textContent = name;
     el.querySelector('.call').textContent = `💬 ${name}`;
@@ -142,7 +236,7 @@
     el.querySelector('.who').onclick = (e) => { e.stopPropagation(); next(); };
     talk.onclick = (e) => { e.stopPropagation(); if (e.target.closest('.hide')) { remember(true); el.classList.add('closed'); stop(); mouth(''); } else next(); };
     talk.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } };
-    el.querySelector('.call').onclick = (e) => { e.stopPropagation(); remember(false); el.classList.remove('closed'); intro = true; say(0, true); blinkLater(); if (el.querySelector('.look-l')) glanceLater(); };
+    el.querySelector('.call').onclick = (e) => { e.stopPropagation(); remember(false); el.classList.remove('closed'); intro = true; if (who.id === 'doom' && summon(el)) { clearTimeout(timers.next); timers.next = setTimeout(() => say(0, true), 4200); } else say(0, true); blinkLater(); if (el.querySelector('.look-l')) glanceLater(); };
     return el;
   }
   const remember = (closed) => { try { sessionStorage.setItem('npc', closed ? 'closed' : ''); } catch { /* no storage */ } };
@@ -160,6 +254,11 @@
 
   let shown = false;
   document.addEventListener('click', (e) => {
+    const sealed = e.target.closest('.guidedrop.sealed');
+    if (sealed) { // nothing opens: the chains only rattle
+      sealed.classList.remove('rattle'); void sealed.offsetWidth; sealed.classList.add('rattle');
+      return;
+    }
     const menu = document.getElementById('guides');
     if (!menu) return;
     if (e.target.id === 'guidebtn') { menu.classList.toggle('open'); return; }
@@ -173,15 +272,16 @@
     }
     menu.classList.remove('open');
   });
-  document.addEventListener('themechange', () => { if (last) window.npcShow(last, shown); });
+  document.addEventListener('themechange', () => { summoned = false; if (last) window.npcShow(last, shown); });
   window.npcShow = (S, visible) => {
     last = S; shown = visible;
     const N = { ...DEFAULT, ...(S.npc || {}) };
     const who = current(S); // the theme's guide, or the one the visitor picked
     N.name = who.name; N.credit = who.credit;
-    const messages = String(N.text || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+    const script = String(who.script || N.text || '');
+    const messages = script.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
     const show = visible && N.on !== false && messages.length > 0;
-    const now = JSON.stringify([who.id, N.name, N.text, N.size, N.credit, who.voices]);
+    const now = JSON.stringify([who.id, N.name, script, N.size, N.credit, who.voices]);
     document.body.classList.toggle('with-npc', show);
     // leaving for another page (not just opening a game) or changing theme starts the read-through afresh
     if ((!show && !location.hash.startsWith('#/game')) || (key && now !== key)) { intro = true; page = 0; }
@@ -191,6 +291,6 @@
     key = now; pages = messages; voices = who.voices || [];
     box = build(N, String(N.name || DEFAULT.name), who);
     place();
-    if (wasClosed()) box.classList.add('closed'); else { say(page < pages.length ? page : 0); blinkLater(); if (who.look) glanceLater(); } // back from a game: carry on from the same message
+    if (wasClosed()) box.classList.add('closed'); else { greet(page < pages.length ? page : 0); blinkLater(); if (who.look) glanceLater(); } // back from a game: carry on from the same message
   };
 })();

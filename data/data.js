@@ -65,15 +65,39 @@ window.SITE_DATA = {
      "media/xmas-voice-3.mp3"
     ],
     "title": "Marshall2x - Translator"
+   },
+   {
+    "id": "doomdays",
+    "name": "DoomDays",
+    "look": "doom",
+    "guide": false,
+    "pageFrame": false,
+    "bgImage": "themes/doom/bg.webp",
+    "blur": 5,
+    "snow": 0,
+    "accent": "#b4f56a",
+    "panel": "#1c5a28",
+    "music": "media/doomdays-bgm.mp3",
+    "title": "Marshall2x - Translator",
+    "musicVolume": 15,
+    "guideVoices": []
    }
   ],
-  "defaultTheme": "xmas",
+  "defaultTheme": "doomdays",
   "guide3": {
    "voices": [
     "media/kurumi-voice-1.mp3",
     "media/kurumi-voice-2.mp3",
     "media/kurumi-voice-3.mp3"
    ]
+  },
+  "doom": {
+   "voices": [
+    "guides/doom/hello.mp3",
+    "guides/doom/line2.mp3",
+    "guides/doom/line3.mp3"
+   ],
+   "text": "มาแล้วรึ! ขอต้อนรับสู่ปราสาทของอักษรโบราณของ [ ดูม ]\n\nจงเลือกสิ่งที่เจ้าแสวงหาและกด [ ดาวน์โหลด ]\n\nอย่านำผลงานนี้ไปเผยแพร่ต่อ ไม่งั้นจะสาปเอานะ!!"
   }
  },
  "categories": [
@@ -117,7 +141,12 @@ window.SITE_DATA = {
    "banner": "media/My-Hero-Ones-Justice-2-4-500x281-mxmpdttd.jpg",
    "errBox": true,
    "errFx": "warn",
-   "errText": "มีแผนพัฒนาภาษาไทย"
+   "errText": "มีแผนพัฒนาภาษาไทย",
+   "music": "media/My-Hero-Academia-Season-4-Opening-FULL-P-mxmruork.mp3",
+   "musicClip": {
+    "start": 49.4,
+    "end": 0
+   }
   },
   {
    "id": "game-mxmp3ecm",
@@ -136,7 +165,12 @@ window.SITE_DATA = {
    "errText": "มีแผนพัฒนาภาษาไทย",
    "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
    "banner": "media/MY-HERO-ONE-S-JUSTICE_20181022122538-mxmp6qdi.jpg",
-   "steamAppId": "https://store.steampowered.com/app/748360/MY_HERO_ONES_JUSTICE/"
+   "steamAppId": "https://store.steampowered.com/app/748360/MY_HERO_ONES_JUSTICE/",
+   "music": "media/2-1-OP-OP-mxmrfhwg.mp3",
+   "musicClip": {
+    "start": 59.8,
+    "end": 0
+   }
   },
   {
    "id": "game-mxliirid",
