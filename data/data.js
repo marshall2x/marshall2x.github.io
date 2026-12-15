@@ -125,42 +125,77 @@ window.SITE_DATA = {
   },
   {
    "id": "game-mxmpcje7",
-   "title": "My Hero One's Justice 2",
+   "title": "My Hero One's Justice 2 ภาษาไทย",
    "categories": [
     "แอ็กชัน",
     "ต่อสู้"
    ],
-   "status": "อยู่ในแผน",
-   "progress": 0,
+   "status": "แปลครบแล้ว",
+   "progress": 100,
    "updated": "2026-12-14",
-   "files": [],
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย (MediaFire)",
+     "url": "https://www.mediafire.com/file/muwzwph9xjh0ea5/MHOJ_Thai_Installer.exe/file",
+     "size": ""
+    }
+   ],
    "shots": [],
-   "previews": [],
+   "previews": [
+    "media/1003166594-mxo0crcb.webp",
+    "media/1003166602-mxo0cqus.webp",
+    "media/1003166604-mxo0cqei.webp",
+    "media/1003166603-mxo0cqmj.webp",
+    "media/1003166600-mxo0cr2j.webp"
+   ],
    "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
    "cover": "media/MV5BOTk0NTRiYzktYjFlMy00MTFiLWJmYmUtNDBh-mxmpdkr7.webp",
-   "banner": "media/My-Hero-Ones-Justice-2-4-500x281-mxmpdttd.jpg",
-   "errBox": true,
+   "banner": "media/2026-12-15-075137-mxo06pct.webp",
+   "errBox": false,
    "errFx": "warn",
    "errText": "มีแผนพัฒนาภาษาไทย",
    "music": "media/My-Hero-Academia-Season-4-Opening-FULL-P-mxmruork.mp3",
    "musicClip": {
     "start": 49.4,
     "end": 0
+   },
+   "steamAppId": "https://store.steampowered.com/app/1058450/MY_HERO_ONES_JUSTICE_2/",
+   "translator": "Marshall2x",
+   "view": {
+    "zoom": 105,
+    "x": 0,
+    "y": 2
    }
   },
   {
    "id": "game-mxmp3ecm",
-   "title": "My Hero One's Justice",
-   "categories": [],
-   "status": "อยู่ในแผน",
-   "progress": 0,
+   "title": "My Hero One's Justice ภาษาไทย",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้",
+    "RPG"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
    "updated": "2026-12-14",
-   "files": [],
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย (MediaFire)",
+     "url": "https://www.mediafire.com/file/muwzwph9xjh0ea5/MHOJ_Thai_Installer.exe/file",
+     "size": ""
+    }
+   ],
    "shots": [],
-   "previews": [],
+   "previews": [
+    "media/1003166594-mxo0c4u1.webp",
+    "media/1003166599-mxo0c3u8.webp",
+    "media/1003166597-mxo0c4bg.webp",
+    "media/1003166596-mxo0c4kh.webp",
+    "media/1003166598-mxo0c432.webp"
+   ],
    "cover": "media/MV5BNTIxM2NmYmMtM2RlNC00YTg1LWJmZjUtZDk5-mxmp5lxp.jpg",
    "translatorRed": false,
-   "errBox": true,
+   "errBox": false,
    "errFx": "warn",
    "errText": "มีแผนพัฒนาภาษาไทย",
    "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
@@ -170,7 +205,8 @@ window.SITE_DATA = {
    "musicClip": {
     "start": 59.8,
     "end": 0
-   }
+   },
+   "translator": "Marshall2x"
   },
   {
    "id": "game-mxliirid",
