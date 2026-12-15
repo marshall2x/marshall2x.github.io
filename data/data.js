@@ -27,7 +27,7 @@ window.SITE_DATA = {
    "r": 1.278
   },
   "logoView": {
-   "zoom": 190,
+   "zoom": 205,
    "x": 0,
    "y": 28
   },
@@ -107,6 +107,54 @@ window.SITE_DATA = {
   "วิชวลโนเวล"
  ],
  "games": [
+  {
+   "id": "game-mxoewyo1",
+   "title": "Tokyo Ghoul: re Call to Exist",
+   "categories": [],
+   "status": "อยู่ในแผน",
+   "progress": 0,
+   "updated": "2026-12-15",
+   "files": [],
+   "shots": [],
+   "previews": [],
+   "cover": "media/MV5BZDZjMGViZDctYWJiMC00OTI4LTliMmEtZWVi-mxoex1pd.jpg",
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "errBox": true,
+   "errFx": "warn",
+   "errText": "มีแผนพัฒนาแปลภาษาไทย",
+   "banner": "media/maxresdefault-mxoez8zx.jpg",
+   "music": "media/Ado-unravel-mxof4soj.mp3",
+   "musicClip": {
+    "start": 63.4,
+    "end": 0
+   }
+  },
+  {
+   "id": "game-mxobl1n0",
+   "title": "SAINT SEIYA SOLDIERS SOUL ",
+   "categories": [],
+   "status": "อยู่ในแผน",
+   "progress": 0,
+   "updated": "2026-12-15",
+   "files": [],
+   "shots": [],
+   "previews": [],
+   "cover": "media/MV5BOWE2NjYzOTQtM2FkOC00ZWVjLWFhNTItNjNi-mxobnw7r.jpg",
+   "coverView": {
+    "y": 0,
+    "zoom": 100
+   },
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "errBox": true,
+   "errFx": "warn",
+   "errText": "มีแผนพัฒนาแปลภาษาไทย",
+   "music": "media/Pegasus-Fantasy---Make-Up-_-YOYOKA-s-12t-mxobzrv3.mp3",
+   "musicClip": {
+    "start": 168.1,
+    "end": 0
+   },
+   "banner": "media/saint-seiya-soldiers-soul-save-game-mang-mxoc1l19.jpg"
+  },
   {
    "id": "game-mxmpfv2m",
    "title": "FAIRY TAIL 2",
