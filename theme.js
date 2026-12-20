@@ -432,7 +432,7 @@ void main() {
   const SRC = 'themes/horror/scare.webp';
   const horror = () => { const th = window.themeNow && window.themeNow(); return !!th && th.look === 'horror'; };
   let done = false, ready = null, scream = null; // picture and sound are fetched ahead, so they land together
-  const fetchIt = () => { if (!ready && horror()) { ready = new Image(); ready.src = SRC; scream = new Audio('media/horror-scare.mp3'); scream.preload = 'auto'; } };
+  const fetchIt = () => { if (!ready && horror()) { ready = new Image(); ready.src = SRC; scream = new Audio('themes/horror/scare.mp3'); scream.preload = 'auto'; } };
   document.addEventListener('themechange', fetchIt);
   addEventListener('load', fetchIt);
   document.addEventListener('click', (e) => {
@@ -453,7 +453,7 @@ void main() {
 /* horror: poke the head in the corner three times and it comes to bite, with a line as it lunges and one from inside the maw */
 (() => {
   let pokes = 0, busy = false, lines = null; // fetched at the first poke, so they are ready by the third
-  const load = () => (lines = lines || [1, 2].map((n) => { const a = new Audio(`media/bite${n}.mp3`); a.preload = 'auto'; return a; }));
+  const load = () => (lines = lines || [1, 2].map((n) => { const a = new Audio(`themes/horror/bite${n}.mp3`); a.preload = 'auto'; return a; }));
   const speak = (n) => { const a = load()[n]; a.currentTime = 0; a.play().catch(() => {}); };
   // its throat: a turning black hole ringed with fangs
   const HOLE = ['hole', 'swirlface', 'fang1']; // back to front: the picture sits clear inside the ring of teeth
