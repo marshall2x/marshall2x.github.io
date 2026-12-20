@@ -133,12 +133,43 @@ window.SITE_DATA = {
    "status": "แปลครบแล้ว",
    "progress": 100,
    "updated": "2026-12-20",
-   "files": [],
+   "files": [
+    {
+     "label": "ดาวน์โหลดแปลไทย",
+     "url": "https://www.mediafire.com/file/ho68b6c34b9ffbv/DreadOut_-_The_Untolds.zip/file",
+     "size": ""
+    }
+   ],
    "shots": [],
-   "previews": [],
-   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "previews": [
+    "media/2026-12-21-001425-mxw9gm0w.webp",
+    "media/2026-12-21-000908-mxw9gm51.webp",
+    "media/2026-12-21-000803-mxw9gm96.webp",
+    "media/2026-12-21-000638-mxw9gmcx.webp",
+    "media/2026-12-21-000154-mxw9gmhk.webp",
+    "media/2026-12-21-000141-mxw9gmm3.webp",
+    "media/2026-12-20-234906-mxw9gmqs.webp",
+    "media/2026-12-20-234346-mxw9gmuq.webp",
+    "media/2026-12-20-234258-mxw9gmyn.webp",
+    "media/2026-12-20-234239-mxw9gn27.webp",
+    "media/2026-12-20-234148-mxw9gn5g.webp",
+    "media/2026-12-20-234117-mxw9gn8u.webp",
+    "media/2026-12-20-234059-mxw9gnca.webp",
+    "media/2026-12-20-234027-mxw9gng1.webp",
+    "media/2026-12-20-234005-mxw9gnjw.webp",
+    "media/2026-12-20-233722-mxw9gno6.webp",
+    "media/2026-12-20-233656-mxw9gntd.webp",
+    "media/2026-12-20-233544-mxw9gnym.webp",
+    "media/2026-12-20-231203-mxw9go2d.webp",
+    "media/2026-12-20-231136-mxw9go63.webp",
+    "media/2026-12-20-231114-mxw9goa0.webp"
+   ],
+   "platform": "media/Steam_icon_logo-svg-mxepiwk4.webp",
    "coverRatio": "3:4",
-   "cover": "media/MV5BMWMzNmEzM2UtNGE0NS00NzYyLWI5YmItYjll-mxw8b45g.jpg"
+   "cover": "media/1003167140-mxw9eow6.webp",
+   "platformSize": 103,
+   "banner": "media/2026-12-20-213938-mxw9g2rl.webp",
+   "steamAppId": "https://store.steampowered.com/app/945710/DreadOut_2/"
   },
   {
    "id": "game-mxoewyo1",
