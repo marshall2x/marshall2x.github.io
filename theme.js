@@ -41,14 +41,15 @@
 
   function paintBase() {
     const t = find(current); if (!t || !bg) return;
-    const w = (bg.width = Math.ceil(innerWidth / 2)), h = (bg.height = Math.ceil(innerHeight / 2));
+    const shrink = t.blur === 0 ? 1 : 2; // a theme with no blur gets a sharp, full size picture
+    const w = (bg.width = Math.ceil(innerWidth / shrink)), h = (bg.height = Math.ceil(innerHeight / shrink));
     base = document.createElement('canvas'); base.width = w; base.height = h;
     const x = base.getContext('2d');
     seed = 7; lights = []; bokeh = [];
     if (picture && picture.complete && picture.naturalWidth) {
       const k = Math.max(w / picture.naturalWidth, h / picture.naturalHeight);
       x.drawImage(picture, (w - picture.naturalWidth * k) / 2, (h - picture.naturalHeight * k) / 2, picture.naturalWidth * k, picture.naturalHeight * k);
-      x.fillStyle = t.look === 'doom' ? 'rgba(2,12,4,.22)' : 'rgba(3,12,18,.35)'; x.fillRect(0, 0, w, h);
+      x.fillStyle = t.look === 'horror' ? 'rgba(0,0,0,.5)' : t.look === 'doom' ? 'rgba(2,12,4,.22)' : 'rgba(3,12,18,.35)'; x.fillRect(0, 0, w, h);
     } else {
       const g = x.createRadialGradient(w * 0.62, h * 0.42, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
       g.addColorStop(0, '#17606a'); g.addColorStop(0.45, '#0b2f3c'); g.addColorStop(1, '#030b14');
@@ -73,7 +74,7 @@
       for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5 - Math.PI / 2, r = th * (i % 2 ? 0.018 : 0.045); x.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
       x.closePath(); x.fill(); x.setTransform(1, 0, 0, 1, 0, 0);
     }
-    for (let i = 0; i < (t.look === 'doom' ? 0 : 85); i++) bokeh.push({ x: rnd() * w, y: rnd() * h * 0.88, r: 3 + rnd() * rnd() * 24, img: rnd() < 0.55 ? warm : rnd() < 0.6 ? teal : white, a: 0.12 + rnd() * 0.4, s: 0.2 + rnd() * 0.8, o: rnd() * 6.3 });
+    for (let i = 0; i < (t.look === 'doom' || t.look === 'horror' ? 0 : 85); i++) bokeh.push({ x: rnd() * w, y: rnd() * h * 0.88, r: 3 + rnd() * rnd() * 24, img: rnd() < 0.55 ? warm : rnd() < 0.6 ? teal : white, a: 0.12 + rnd() * 0.4, s: 0.2 + rnd() * 0.8, o: rnd() * 6.3 });
   }
   function paintBg(now) {
     if (!base) return;
@@ -147,6 +148,7 @@
     if (old) old.remove();
     pfp.style.margin = '';
     if (on && t.look === 'doom') hood(pfp);
+    else if (on && t.look === 'horror') ghostHead(pfp);
     else if (on) {
       const face = pfp.querySelector('.face'), d = face.offsetWidth || pfp.offsetWidth, w = (d * 949) / 420, h = (w * 900) / 949;
       const cx = face.offsetLeft + face.offsetWidth / 2, cy = face.offsetTop + face.offsetHeight / 2;
@@ -172,6 +174,17 @@
     pfp.append(el);
     pfp.style.margin = `${Math.max(0, -top)}px ${Math.max(0, left + w - pfp.offsetWidth)}px ${Math.max(0, top + h - pfp.offsetHeight)}px ${Math.max(0, -left)}px`;
   }
+  /* horror: no frame and no round picture, a head whose hair stirs, eyes blink and smile widens (all in head.webp) */
+  function ghostHead(pfp) {
+    const face = pfp.querySelector('.face'), d = face.offsetWidth || pfp.offsetWidth;
+    const w = d * 2.4, h = (w * 302) / 440, cx = face.offsetLeft + face.offsetWidth / 2, cy = face.offsetTop + face.offsetHeight / 2;
+    const left = cx - w * 0.46, top = cy - h * 0.5;
+    const el = document.createElement('span');
+    el.className = 'xw horror'; el.style.cssText = `left:${left}px;top:${top}px;width:${w}px;height:${h}px`;
+    el.innerHTML = `<img src="themes/horror/head${still ? '-still' : ''}.webp" alt="">`;
+    pfp.append(el);
+    pfp.style.margin = `${Math.max(0, -top)}px ${Math.max(0, left + w - pfp.offsetWidth)}px ${Math.max(0, top + h - pfp.offsetHeight)}px ${Math.max(0, -left)}px`;
+  }
   // green smoke drifting along the bottom of the page, behind everything on it
   function smoke(on) {
     let el = document.getElementById('dsmoke');
@@ -184,7 +197,7 @@
   // green plasma fire licking inwards from all four edges of the window (WebGL; only the edge strips are shaded)
   let fire = null;
   const FIRE = `precision mediump float;
-uniform vec2 res; uniform float t, size;
+uniform vec2 res; uniform float t, size, mono;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -203,13 +216,15 @@ void main() {
   vec3 col = mix(vec3(0.07, 0.19, 0.09), vec3(0.3, 0.5, 0.24), smoothstep(0.05, 0.45, f));
   col = mix(col, vec3(0.56, 0.74, 0.42), smoothstep(0.45, 0.75, f));
   col = mix(col, vec3(0.82, 0.91, 0.69), smoothstep(0.84, 1.0, f));
-  float a = smoothstep(0.02, 0.5, f) * 0.85;
-  float rim = exp(-d * 7.0) * (0.7 + 0.3 * noise(vec2((p.x + p.y) * 3.0, t * 5.0)));
+  float a = smoothstep(0.02, 0.5, f) * mix(0.85, 0.5, mono);
+  float rim = exp(-d * 7.0) * (0.7 + 0.3 * noise(vec2((p.x + p.y) * 3.0, t * 5.0))) * mix(1.0, 0.3, mono);
   col = mix(col, vec3(0.66, 0.82, 0.5), rim); a = max(a, rim);
   float m1 = fbm(vec2(p.x * 0.75 - t * 0.22, p.y * 0.75 - t * 0.12));
   float m2 = fbm(vec2(p.x * 0.75 + t * 0.17 + 9.0, p.y * 0.75 + t * 0.08));
-  float haze = (1.0 - smoothstep(0.4, 3.2, d)) * smoothstep(0.3, 0.75, (m1 + m2) * 0.5) * 0.42;
+  float haze = (1.0 - smoothstep(0.4, 3.2, d)) * smoothstep(0.3, 0.75, (m1 + m2) * 0.5) * mix(0.42, 0.85, mono);
   gl_FragColor = vec4(col * a + vec3(0.56, 0.7, 0.5) * haze * (1.0 - a), a + haze * (1.0 - a));
+  // horror: the same wisps drained of colour, pale spirit smoke
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(dot(gl_FragColor.rgb, vec3(0.3, 0.55, 0.15)) * 1.08), mono);
 }`;
   function flames(on) {
     if (!on) { if (fire) { cancelAnimationFrame(fire.frame); fire.el.remove(); fire = null; } return; }
@@ -227,7 +242,7 @@ void main() {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const u = (n) => gl.getUniformLocation(prog, n), res = u('res'), time = u('t'), size = u('size');
+    const u = (n) => gl.getUniformLocation(prog, n), res = u('res'), time = u('t'), size = u('size'), mono = u('mono');
     const state = fire = { el, frame: 0 };
     document.body.append(el);
     let shown = 0;
@@ -237,7 +252,8 @@ void main() {
       shown = now;
       const R = 0.5, w = Math.round(innerWidth * R), h = Math.round(innerHeight * R), S = Math.max(30, Math.min(62, Math.min(innerWidth, innerHeight) * 0.068)) * R, band = Math.ceil(S * 3.3);
       if (el.width !== w || el.height !== h) { el.width = w; el.height = h; gl.viewport(0, 0, w, h); }
-      gl.uniform2f(res, w, h); gl.uniform1f(time, (now / 1000) % 600); gl.uniform1f(size, S);
+      gl.uniform2f(res, w, h); const ghost = (find(current) || {}).look === 'horror'; // slower
+      gl.uniform1f(mono, ghost ? 1 : 0); gl.uniform1f(time, ((now / 1000) * (ghost ? 0.45 : 1)) % 600); gl.uniform1f(size, S);
       gl.enable(gl.SCISSOR_TEST);
       for (const [x, y, sw, sh] of [[0, 0, w, band], [0, h - band, w, band], [0, band, band, h - band * 2], [w - band, band, band, h - band * 2]]) {
         gl.scissor(x, y, Math.max(0, sw), Math.max(0, sh)); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -289,8 +305,9 @@ void main() {
     if (accentBefore === null) accentBefore = root.style.getPropertyValue('--accent');
     document.body.classList.toggle('th', !!t);
     document.body.classList.toggle('th-doom', !!t && t.look === 'doom');
-    smoke(!!t && t.look === 'doom');
-    flames(!!t && t.look === 'doom');
+    document.body.classList.toggle('th-horror', !!t && t.look === 'horror');
+    smoke(!!t && (t.look === 'doom' || t.look === 'horror'));
+    flames(!!t && (t.look === 'doom' || t.look === 'horror'));
     pageFrame(!!t && t.pageFrame !== false);
     document.body.classList.toggle('th-frame', !!t && t.pageFrame !== false);
     wreath();
@@ -348,37 +365,112 @@ void main() {
   apply();
 })();
 
-/* a comic-book frame over every cover (doomdays) */
+/* a comic-book frame over every cover (doomdays and horror) */
 (() => {
-  let off = false; // the visitor's own choice, remembered
-  try { off = localStorage.getItem('comicOff') === '1'; } catch { /* no storage */ }
+  // the visitor's own choice, remembered. Horror starts with the frames off (its own key), doomdays starts with them on
+  const chosen = {};
+  function isOff(look) {
+    if (look in chosen) return chosen[look];
+    let v = null; try { v = localStorage.getItem(look === 'horror' ? 'horrorFrameOn' : 'comicOff'); } catch { /* no storage */ }
+    return look === 'horror' ? v !== '1' : v === '1';
+  }
+  function setOff(look, off) {
+    chosen[look] = off;
+    try { localStorage.setItem(look === 'horror' ? 'horrorFrameOn' : 'comicOff', (look === 'horror' ? !off : off) ? '1' : ''); } catch { /* no storage */ }
+  }
   // the switch sits after the music button, only while doomdays is on
-  function button(doom) {
+  const FRAMES = { doom: 'themes/doom/border-doom.webp', horror: 'themes/horror/border.webp' };
+  function button(look) {
     const bar = document.querySelector('.tabs'); let b = document.getElementById('framebtn');
-    if (!doom || !bar) { if (b) b.remove(); return; }
-    if (b) return;
-    b = document.createElement('button'); b.type = 'button'; b.id = 'framebtn'; b.innerHTML = 'เปิด/ปิด <b>กรอบ</b>';
-    const paint = () => { b.className = `btn framebtn${off ? ' off' : ''}`; b.title = off ? 'เปิดกรอบปกเกม' : 'ปิดกรอบปกเกม'; b.setAttribute('aria-pressed', !off); };
-    b.onclick = () => { off = !off; try { localStorage.setItem('comicOff', off ? '1' : ''); } catch { /* no storage */ } paint(); dress(); };
-    paint(); bar.append(b);
+    if (!look || !bar) { if (b) b.remove(); return; }
+    const fresh = !b;
+    if (fresh) { b = document.createElement('button'); b.type = 'button'; b.id = 'framebtn'; b.innerHTML = 'เปิด/ปิด <b>กรอบ</b>'; }
+    const off = isOff(look);
+    b.className = `btn framebtn${off ? ' off' : ''}`; b.title = off ? 'เปิดกรอบปกเกม' : 'ปิดกรอบปกเกม'; b.setAttribute('aria-pressed', !off);
+    b.onclick = () => { setOff(look, !isOff(look)); dress(); };
+    if (fresh) bar.append(b);
   }
   const seen = new IntersectionObserver((list) => { for (const e of list) e.target.classList.toggle('seen', e.isIntersecting); });
+  // the horror frame's girl is a moving picture of her own (hair and eyes), laid over the frame
+  function girl(cv, on) {
+    const had = cv.querySelector('.cgirl');
+    if (!on) { if (had) had.remove(); return; }
+    if (had) return;
+    const el = document.createElement('span'); el.className = 'cgirl';
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.innerHTML = `<img src="themes/horror/girl${still ? '-still' : ''}.webp" alt="">`;
+    cv.insertBefore(el, cv.querySelector('.cshine'));
+  }
   function dress() {
-    const th = window.themeNow && window.themeNow(), doom = !!th && th.look === 'doom', on = doom && !off;
-    button(doom);
+    const th = window.themeNow && window.themeNow(), art = th && FRAMES[th.look], look = art ? th.look : '', on = !!art && !isOff(look);
+    button(look);
     document.body.classList.toggle('comics', on);
     document.querySelectorAll('#main .card .cv').forEach((cv, i) => {
-      if (on === cv.classList.contains('comic')) return;
+      if (on === cv.classList.contains('comic')) {
+        const worn = on && cv.querySelector('.cframe');
+        if (worn && worn.getAttribute('src') !== art) worn.src = art; // switched from one framed theme to the other
+        if (on) girl(cv, th.look === 'horror');
+        return;
+      }
       cv.parentElement.classList.toggle('nogf', on);
-      if (!on) { cv.classList.remove('comic'); cv.querySelectorAll('.cframe, .cshine').forEach((x) => x.remove()); return; }
+      if (!on) { cv.classList.remove('comic'); cv.querySelectorAll('.cframe, .cshine, .cgirl').forEach((x) => x.remove()); return; }
       cv.classList.add('comic');
-      const frame = document.createElement('img'); frame.className = 'cframe'; frame.alt = ''; frame.src = 'themes/doom/border-doom.webp';
+      const frame = document.createElement('img'); frame.className = 'cframe'; frame.alt = ''; frame.src = art;
       const shine = document.createElement('span'); shine.className = 'cshine'; shine.style.animationDelay = `${-(i % 6) * 0.7}s`;
       cv.append(frame, shine);
+      girl(cv, th.look === 'horror');
       seen.observe(cv);
     });
   }
   new MutationObserver(dress).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('themechange', dress);
   dress();
+})();
+
+/* horror: the first cover opened on a visit gets a jump scare, once per page load */
+(() => {
+  const SRC = 'themes/horror/scare.webp';
+  const horror = () => { const th = window.themeNow && window.themeNow(); return !!th && th.look === 'horror'; };
+  let done = false, ready = null, scream = null; // picture and sound are fetched ahead, so they land together
+  const fetchIt = () => { if (!ready && horror()) { ready = new Image(); ready.src = SRC; scream = new Audio('media/horror-scare.mp3'); scream.preload = 'auto'; } };
+  document.addEventListener('themechange', fetchIt);
+  addEventListener('load', fetchIt);
+  document.addEventListener('click', (e) => {
+    if (done || !horror() || !e.target.closest('#main .card')) return;
+    done = true;
+    // the game's page opens as normal, then it comes at them; leaving before that puts it off to the next cover
+    setTimeout(() => {
+      if (!location.hash.startsWith('#/game') || !horror()) { done = false; return; }
+      const el = document.createElement('div'); el.id = 'scare'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = `<img src="${SRC}" alt="">`;
+      document.body.append(el);
+      fetchIt(); scream.currentTime = 0; scream.play().catch(() => {}); // the click that opened the game lets it sound
+      setTimeout(() => el.remove(), 1400);
+    }, 1500);
+  }, true);
+})();
+
+/* horror: poke the head in the corner three times and it comes to bite, with a line as it lunges and one from inside the maw */
+(() => {
+  let pokes = 0, busy = false, lines = null; // fetched at the first poke, so they are ready by the third
+  const load = () => (lines = lines || [1, 2].map((n) => { const a = new Audio(`media/bite${n}.mp3`); a.preload = 'auto'; return a; }));
+  const speak = (n) => { const a = load()[n]; a.currentTime = 0; a.play().catch(() => {}); };
+  // its throat: a turning black hole ringed with fangs
+  const HOLE = ['hole', 'swirlface', 'fang1']; // back to front: the picture sits clear inside the ring of teeth
+  const horror = () => { const th = window.themeNow && window.themeNow(); return !!th && th.look === 'horror'; };
+  document.addEventListener('click', (e) => {
+    const head = e.target.closest('.pfp .xw.horror');
+    if (!head || !horror()) return;
+    e.preventDefault(); e.stopPropagation(); // poking the head does not follow the home link
+    if (busy) return;
+    load();
+    if (++pokes === 1) for (const src of ['lunge', 'bite', ...HOLE]) new Image().src = `themes/horror/${src}.webp`;
+    if (pokes < 3) { head.classList.remove('poked'); void head.offsetWidth; head.classList.add('poked'); return; }
+    pokes = 0; busy = true;
+    const el = document.createElement('div'); el.id = 'bite'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `<div class="head"><img class="shut" src="themes/horror/lunge.webp" alt=""><img class="open" src="themes/horror/bite.webp" alt=""></div><div class="maw">${HOLE.map((n) => `<img class="${n}" src="themes/horror/${n}.webp" alt="">`).join('')}<i></i></div><i class="fog"></i><i class="fog f2"></i>`;
+    document.body.append(el);
+    speak(0); setTimeout(() => speak(1), 1900);
+    setTimeout(() => { el.remove(); busy = false; }, 4200);
+  }, true);
 })();

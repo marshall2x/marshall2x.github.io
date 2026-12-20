@@ -287,3 +287,135 @@ body.th .card .gframe.nogf::before, body.th .card .gframe.nogf::after { display:
 .xstack { display: inline-flex; flex-direction: column; align-items: center; min-width: 0; }
 .xstack > .xtitle { line-height: 1.25; }
 .xstack > .xtitle.xsub { font-size: clamp(15px, 1.65vw, 28px); line-height: 1.4; }
+/* horror: black, white and pale smoke */
+body.th.th-horror { --bg: #070707; }
+body.th.th-horror #nav { background: linear-gradient(180deg, rgba(0,0,0,.9), transparent); }
+body.th.th-horror #nav.solid { background: rgba(6,6,6,.95); box-shadow: 0 1px 0 #ddd, 0 0 18px rgba(255,255,255,.25); }
+body.th.th-horror :is(.tabs a, .btn, .btn.p, .btn.dl, .drop > button, .search, .stats span, .facts div, .tags a, .round, .menu, .card .cn) {
+  color: #f1f1f1; text-shadow: 0 0 8px rgba(255,255,255,.45); border: 1px solid #cfcfcf; border-radius: 2px 9px 3px 8px / 8px 3px 9px 2px;
+  background: linear-gradient(180deg, rgba(34,34,34,.94), rgba(6,6,6,.95)); box-shadow: inset 0 0 0 2px #050505, inset 0 0 0 3px rgba(255,255,255,.28), 0 0 9px rgba(255,255,255,.18); }
+body.th.th-horror :is(.tabs a.on, .btn.p, .btn.dl) { color: #000; text-shadow: none; background: linear-gradient(180deg, #fff, #bdbdbd); }
+body.th.th-horror .search { color: #fff; }
+body.th.th-horror .search::placeholder { color: rgba(255,255,255,.6); }
+body.th.th-horror .menu a { color: #e8e8e8; } body.th.th-horror .menu a:hover { background: rgba(255,255,255,.18); }
+body.th.th-horror .menu a.on { color: #fff; font-weight: 700; }
+body.th.th-horror .badge { background: #eee; color: #000; box-shadow: 0 0 10px rgba(255,255,255,.6); }
+body.th.th-horror .progress { border-color: rgba(255,255,255,.5); }
+body.th.th-horror :is(.progress i, .cv .bar) { background: linear-gradient(90deg, #666, #fff); box-shadow: 0 0 8px rgba(255,255,255,.7); }
+body.th.th-horror footer { border-top-color: rgba(255,255,255,.35); }
+body.th.th-horror .modal { background: #0b0b0b; box-shadow: 0 0 30px rgba(255,255,255,.22), 0 30px 80px rgba(0,0,0,.7); }
+body.th.th-horror .modal .ban .shade { background: linear-gradient(0deg, #0b0b0b, transparent 55%); }
+body.th.th-horror .notice:not(.gate) .nwin, body.th.th-horror #npc .ntalk { color: #f4f4f4; border-color: #ddd; background: rgba(8,8,8,.93); box-shadow: 0 0 18px rgba(255,255,255,.22); }
+body.th.th-horror .notice:not(.gate) :is(.nwin::before, .nwin::after), body.th.th-horror #npc .ntalk::before, body.th.th-horror #npc .ntalk::after { background: linear-gradient(90deg, #222, #fff 25%, #888 55%, #fff 85%, #222); box-shadow: 0 0 10px 1px rgba(255,255,255,.55); }
+body.th.th-horror .notice:not(.gate) :is(.nhead, .ntext, .ntext b, .nbtn, .nmark, .ntitle) { color: #fff; border-color: #ddd; text-shadow: 0 0 8px rgba(255,255,255,.5); }
+body.th.th-horror .notice:not(.gate) :is(.nmark, .ntitle, .nbtn) { box-shadow: inset 0 0 12px rgba(255,255,255,.25); }
+body.th.th-horror .notice:not(.gate) .nbtn { background: linear-gradient(180deg, #333, #080808); }
+body.th.th-horror #npc .tname { color: #fff; border-color: #ddd; background: #111; text-shadow: 0 0 8px #fff; box-shadow: 0 0 10px rgba(255,255,255,.4); }
+body.th.th-horror #npc :is(p, p b) { color: #fff; text-shadow: 0 0 7px rgba(255,255,255,.4); }
+body.th.th-horror #npc .figure { filter: grayscale(1) contrast(1.1) drop-shadow(0 0 3px rgba(255,255,255,.7)) drop-shadow(0 0 18px rgba(255,255,255,.35)); }
+body.th.th-horror #npc :is(.more, .hide) { color: #fff; }
+body.th.th-horror #npc .call { border-color: #ddd; background: #111; box-shadow: 0 0 12px rgba(255,255,255,.4); }
+body.th.th-horror .card .gframe { background: linear-gradient(160deg, rgba(40,40,40,.85), rgba(5,5,5,.88)); box-shadow: 0 0 14px rgba(255,255,255,.22); }
+body.th.th-horror .card .gframe::before { background: linear-gradient(135deg, #fff, #444 30%, #ddd 55%, #222 78%, #fff); }
+body.th.th-horror .card .gframe.on.run::before { background: conic-gradient(from var(--gturn), #444 0 55%, #ccc 70%, #fff 76%, #ccc 82%, #444 96%); }
+body.th.th-horror .card .gframe::after { display: none; }
+body.th-horror .cv.comic { box-shadow: 0 0 12px 2px rgba(255,255,255,.4), 0 5px 12px rgba(0,0,0,.6) !important; border-radius: 2px; }
+body.th-horror.th-title .xtitle > span { animation-name: d-wave; background: linear-gradient(180deg, #fff, #d8d8d8 55%, #777); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(1px 2px 0 #000) drop-shadow(0 0 7px rgba(255,255,255,.55)); }
+body.th-horror #dsmoke { height: 55vh; }
+body.th-horror #dsmoke i { filter: grayscale(1) brightness(1.5); }
+/* the head in place of the profile picture: no ring, no frame */
+body.th-horror #nav .brand .pfp { background: none; border: 0; box-shadow: none; }
+body.th-horror #nav .brand .pfp > :not(.xw) { visibility: hidden; }
+body.th-horror .pfp::before, body.th-horror .pfp::after { display: none; }
+.pfp .xw.horror { animation: none; }
+.pfp .xw.horror img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 3px rgba(255,255,255,.85)) drop-shadow(0 0 10px rgba(255,255,255,.3)); }
+@media (min-width: 761px) { body.th-wreath.th-horror #nav .brand .pfp { zoom: 1.5; } }
+/* Tomie, the horror theme's guide */
+#npc.tomie .who { height: calc(var(--h) * .95); width: calc(var(--h) * .95 * 520 / 735); }
+#npc.tomie .ntalk { margin-right: -4px; }
+body.th.th-horror #npc.tomie .figure { animation: xg-float 3.6s ease-in-out infinite; }
+body.th-horror .sealed .seal, body.th-horror .sealed .seal-fire { filter: grayscale(1) brightness(1.3); }
+
+/* horror: the platform badge in black and white instead of its own colour */
+body.th-horror .cv img.plat { filter: grayscale(1) brightness(.6) contrast(3.4) drop-shadow(0 0 2px rgba(255,255,255,.85)); }
+/* horror covers glow like the head in the corner: a breathing pale veil round the frame and the girl, smoke drifting at the foot */
+body.th-horror .cv.comic { box-shadow: 0 0 6px 2px rgba(255,255,255,.75), 0 0 20px 6px rgba(255,255,255,.35), 0 5px 14px rgba(0,0,0,.6) !important; }
+body.th-horror .cv.comic > .cshine::before { top: auto; bottom: 0; width: 300%; height: 46%; transform: none; opacity: .55; background: url(themes/doom/smoke1.webp) repeat-x left bottom / 33.34% 100%; filter: grayscale(1) brightness(1.9); -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); animation: none; }
+body.th-horror .cv.comic.seen > .cshine::before { animation: h-drift 11s linear infinite; }
+body.th-horror .cv.comic > .cshine::after { content: ""; position: absolute; inset: 0; background: url(themes/horror/aura.webp) 0 0 / 100% 100%; opacity: .8; }
+body.th-horror .cv.comic.seen > .cshine::after { animation: h-veil 3.4s ease-in-out infinite; animation-delay: inherit; }
+@keyframes h-drift { to { transform: translateX(-33.34%); } }
+@keyframes h-veil { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body.th-horror .cv.comic > .cshine::before, body.th-horror .cv.comic > .cshine::after { animation: none !important; } }
+/* the moving girl of the horror frame: bottom left, 400 x 380 on the frame's 620 x 1000 */
+.cv.comic > .cgirl { position: absolute; left: 0; bottom: 0; width: 64.52%; height: 38%; z-index: 1; pointer-events: none; }
+/* her second face: the same drawing and the same size, taking over with a short flicker */
+#npc.tomie img.face2 { opacity: 0; }
+#npc.tomie.twist img.face2 { opacity: 1; animation: h-twist .5s steps(1) 1; }
+#npc.tomie.twist .figure img:not(.face2) { visibility: hidden; }
+@keyframes h-twist { 0% { opacity: 1; transform: translateX(-3px); } 20% { opacity: 0; } 35% { opacity: 1; transform: translateX(4px) scale(1.02); } 55% { opacity: .2; } 70%, 100% { opacity: 1; transform: none; } }
+#npc.tomie.twist.leaving img.face2 { animation: h-untwist .5s steps(1) forwards; }
+@keyframes h-untwist { 0% { opacity: 1; transform: translateX(-3px); } 20% { opacity: 0; } 35% { opacity: 1; transform: translateX(4px) scale(1.02); } 55% { opacity: .2; } 70% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #npc.tomie.twist img.face2 { animation: none; } }
+
+/* the jump scare: rushes out of the dark to fill the screen, shudders, then is gone */
+#scare { position: fixed; inset: 0; z-index: 2147483647; overflow: hidden; background: #000; animation: h-scare-bg 1.4s linear forwards; }
+#scare img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; transform-origin: 45% 50%; animation: h-scare 1.4s cubic-bezier(.2, .8, .3, 1) forwards; }
+@keyframes h-scare { 0% { transform: scale(.12); } 13% { transform: scale(1.18); } 18% { transform: scale(1.12) translate(-1.5%, 1%); } 24% { transform: scale(1.2) translate(1.6%, -1%); } 30% { transform: scale(1.14) translate(-1.2%, -.8%); } 36% { transform: scale(1.22) translate(1%, 1%); } 75% { transform: scale(1.28); } 100% { transform: scale(1.5); } }
+@keyframes h-scare-bg { 0%, 75% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #scare img { animation: none; } }
+
+/* poke the head three times: it rushes out, unhinges its jaws, swallows the screen and bites shut, in smoke */
+.pfp .xw.horror { pointer-events: auto; cursor: pointer; }
+.pfp .xw.horror.poked img { animation: h-poke .45s linear 1; }
+@keyframes h-poke { 20% { transform: translateX(-4px) rotate(-7deg); } 45% { transform: translateX(4px) rotate(7deg) scale(1.12); } 70% { transform: translateX(-2px) rotate(-3deg); } }
+#bite { position: fixed; inset: 0; z-index: 2147483647; overflow: hidden; background: rgba(0,0,0,.92); animation: h-bite-bg 4.2s linear forwards; }
+/* the whole face lands in the middle of the screen; the mouth is at 43% 77% of the picture and is brought to the centre as it zooms in */
+#bite .head { position: absolute; left: 50%; top: 50%; width: min(115vw, 140vh); aspect-ratio: 440 / 297; transform-origin: 43% 77%; translate: -45% -53%; animation: h-lunge 4.2s cubic-bezier(.3, .7, .3, 1) forwards; }
+#bite .head img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#bite .head .open { opacity: 0; animation: h-on 4.2s steps(1) forwards; }
+#bite .head .shut { animation: h-off 4.2s steps(1) forwards; }
+/* the maw: opens out of her mouth, holds the spiral face inside its ring of teeth, then clenches to a point */
+#bite .maw { position: absolute; left: 50%; top: 50%; width: 132vmin; height: 132vmin; translate: -50% -50%; opacity: 0; animation: h-maw 4.2s cubic-bezier(.5, 0, .2, 1) forwards; }
+#bite .maw > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+#bite .maw .hole { animation: h-spin 3.4s linear infinite; }
+#bite .maw .swirlface { inset: 24%; width: 52%; height: 52%; border-radius: 50%; box-shadow: 0 0 0 .5vmin #000, 0 0 0 .9vmin #bbb, 0 0 6vmin 3vmin #000; animation: h-face 4.2s ease-in-out forwards; }
+#bite .maw .fang1 { animation: h-gulp 4.2s cubic-bezier(.6, 0, .9, .5) forwards; --turn: 55deg; }
+#bite .maw i { border-radius: 50%; background: radial-gradient(circle, #000 55%, transparent 71%); transform: scale(0); animation: h-swallow 4.2s cubic-bezier(.8, 0, 1, 1) forwards; }
+#bite .fog { position: absolute; left: 0; bottom: -5%; width: 300%; height: 75%; background: url(themes/doom/smoke1.webp) repeat-x left bottom / 33.34% 100%; filter: grayscale(1) brightness(2.1); opacity: .5; mix-blend-mode: screen; animation: h-drift 3s linear infinite; }
+#bite .fog.f2 { bottom: auto; top: -8%; scale: 1 -1; opacity: .45; animation-duration: 4.4s; animation-direction: reverse; }
+@keyframes h-lunge { 0% { transform: scale(.08); } 9% { transform: scale(1); } 12% { transform: scale(.96) translate(-1.5%, 1%); } 15% { transform: scale(1.06) translate(1.5%, -1%); } 18% { transform: scale(1) translate(-1%, 0); } 26% { transform: scale(1.06); } 38%, 100% { transform: translate(2%, -24%) scale(5.5); } }
+@keyframes h-on { 0% { opacity: 0; } 12% { opacity: 1; } }
+@keyframes h-off { 0% { opacity: 1; } 12% { opacity: 0; } }
+@keyframes h-maw { 0%, 28% { opacity: 0; transform: scale(.03) rotate(-200deg); } 30% { opacity: 1; } 42%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes h-spin { to { transform: rotate(-360deg); } }
+@keyframes h-face { 0%, 37% { opacity: 0; transform: scale(.5); } 47% { opacity: 1; transform: scale(.94); } 74% { opacity: 1; transform: scale(1); } 79% { transform: scale(1.06); } 87%, 100% { opacity: 1; transform: scale(.03); } }
+@keyframes h-gulp { 0%, 30% { transform: scale(1.5) rotate(0deg); } 42% { transform: scale(1) rotate(var(--turn)); } 74% { transform: scale(1) rotate(calc(var(--turn) * 1.7)); } 79% { transform: scale(1.12) rotate(calc(var(--turn) * 1.8)); } 87%, 100% { transform: scale(.04) rotate(calc(var(--turn) * 3.4)); } }
+@keyframes h-swallow { 0%, 80% { transform: scale(0); } 90%, 100% { transform: scale(1.5); } }
+@keyframes h-bite-bg { 0% { background-color: rgba(0,0,0,0); } 5%, 91% { opacity: 1; background-color: rgba(0,0,0,.96); } 100% { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #bite .head, #bite .maw *, #bite .fog, .pfp .xw.horror.poked img { animation: none !important; } }
+
+/* cursed: while her other face is out the background bleeds red and glitches, like something has broken in */
+#curse { position: fixed; inset: 0; z-index: -1; pointer-events: none; visibility: hidden; background: #e3090d; mix-blend-mode: multiply; }
+body.cursed #curse { visibility: visible; animation: h-curse .5s steps(1) 1, h-pulse 1.1s .5s ease-in-out infinite; }
+#curse i { position: absolute; left: 0; right: 0; top: -10%; height: 120%; background: repeating-linear-gradient(transparent 0 37px, rgba(0,0,0,.75) 37px 41px, transparent 41px 97px, rgba(255,120,120,.9) 97px 99px, transparent 99px 163px, #000 163px 180px, transparent 180px 233px); }
+#curse i + i { transform: scaleY(-1); }
+body.cursed #curse i { animation: h-bug 1.3s steps(1) infinite; }
+body.cursed #curse i + i { animation: h-bug 0.9s steps(1) infinite reverse; }
+body.cursed #themebg { animation: h-tear 1.7s steps(1) infinite; }
+@keyframes h-curse { 0% { opacity: 1; } 20% { opacity: 0; } 35% { opacity: 1; } 55% { opacity: .2; } 70% { opacity: 1; } }
+@keyframes h-pulse { 50% { opacity: .82; } }
+@keyframes h-bug { 0% { opacity: .5; translate: 0 0; } 12% { opacity: 0; } 24% { opacity: .8; translate: 0 41px; } 31% { opacity: .15; translate: 0 -73px; } 52% { opacity: 0; } 67% { opacity: .65; translate: 0 19px; } 74% { opacity: .1; } 88% { opacity: .9; translate: 0 -29px; } }
+@keyframes h-tear { 0% { transform: scale(1.04); } 22% { transform: scale(1.04) translate(-1.4%, 0) skewX(1.5deg); } 26% { transform: scale(1.04) translate(1.2%, .3%); } 30%, 62% { transform: scale(1.04); } 66% { transform: scale(1.07) translate(.8%, -.5%) skewX(-2deg); } 70% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { body.cursed #curse, body.cursed #curse i, body.cursed #themebg { animation: none !important; } #curse i { display: none; } }
+
+/* horror home: the trailer keeps its full frame's right side; its logo is taller than Doom's, so narrower */
+.hero.horrorhero .logo-art { width: min(420px, 70vw); }
+.hero.horrorhero .art { object-position: center; }
+
+/* horror home page only: pure black behind the trailer, no drawing and no smoke */
+body.th-horror:has(#main .horrorhero) { background: #000; }
+body.th-horror:has(#main .horrorhero) :is(#themebg, #dsmoke, #dfire) { display: none; }
+
+.hero.horrorshow .art { object-position: center; }
+.hero.horrorshow .logo-art { height: auto; width: min(520px, 78vw); }

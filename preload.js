@@ -31,9 +31,12 @@
   const files = new Set([
     ...names('themes', 'ball1 ball2 ball3 ball4 bend berry0 berry1 berry2 berry3 berry4 berry5 berry6 bigred gift1 gift2 gift3 gifts gold num1 num2 num3 num4 red run_t strip_l wreath'),
     ...names('themes/doom', 'bg border-doom hero hood logo mask show smoke1 smoke2'),
+    ...names('themes/horror', 'aura bg bite border fang1 girl head hero hole logo-ff logo-mbw logo-mle logo-shf lunge scare show show2 show3 swirlface'),
     ...names('themes/guide', 'blink body mouth-half mouth-open'),
     ...names('guides/doom', 'blink body portal white'),
     ...names('guides/doom', 'hello line2 line3 portal', 'mp3'),
+    ...names('guides/tomie', 'blink body face2 mouth-half mouth-open'),
+    ...names('guides/tomie', 'line1 line1-ghost line2 line2-ghost line3 line3-ghost', 'mp3'),
     ...names('guides/g3', 'blink body look-l look-r mouth-half mouth-open'),
     ...names('npc', 'blink body mouth-half mouth-open'),
   ]);

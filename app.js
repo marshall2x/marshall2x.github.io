@@ -108,6 +108,17 @@
       ${g.errBox ? `<span class="errbox${g.errFx === 'warn' ? ' warn' : ''}"><i data-text="${esc(g.errText || 'ERROR')}">${esc(g.errText || 'ERROR')}</i></span>` : ''}</div></div>
       <div class="cn"><span>${esc(g.title)}</span></div><div class="cm">${n !== null ? `⬇ ${num(n)} ครั้ง` : esc(g.status || '')}</div></a>`;
   };
+  // on a computer the wheel over a row of covers moves it sideways (down = older games); at either end the page scrolls on as usual
+  let aim = null, aimRow = null, aimT = 0;
+  document.addEventListener('wheel', (e) => {
+    const r = e.target.closest && e.target.closest('#main .row');
+    if (!r || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = r.scrollWidth - r.clientWidth, going = e.timeStamp - aimT < 260 && aimRow === r;
+    const from = going ? aim : r.scrollLeft, to = Math.max(0, Math.min(max, from + e.deltaY * (e.deltaMode ? 40 : 1) * 2));
+    if (max <= 0 || Math.abs(to - from) < 1) return;
+    e.preventDefault(); aim = to; aimRow = r; aimT = e.timeStamp;
+    r.scrollTo({ left: to, behavior: 'smooth' });
+  }, { passive: false });
   const row = (title, list) => (list.length ? `<section class="sec"><h3>${esc(title)}</h3><div class="row">${list.map(card).join('')}</div></section>` : '');
   // 3:4 covers go in their own block under the 2:3 ones; each block keeps the usual order
   const grids = (list) => [list.filter((g) => g.coverRatio !== '3:4'), list.filter((g) => g.coverRatio === '3:4')].filter((x) => x.length).map((x) => `<div class="grid">${x.map(card).join('')}</div>`).join('<div style="height:24px"></div>');
@@ -141,16 +152,27 @@
   const doomLook = () => { const th = window.themeNow && window.themeNow(); return !!th && th.look === 'doom'; };
   const doomHero = (g) => `<div class="hero doomhero"><div class="stage"><img class="art" src="themes/doom/hero.webp" alt=""><i class="mist"></i><i class="mist m2"></i></div><div class="shade"></div>
       <div class="in"><img class="logo-art" src="themes/doom/logo.webp" alt="Avengers Doomsday"><p>${esc(g.desc)}</p></div></div>`;
+  // the horror theme puts a silent trailer there instead, laid out the same way
+  const horrorLook = () => { const th = window.themeNow && window.themeNow(); return !!th && th.look === 'horror'; };
+  const horrorHero = (g) => `<div class="hero doomhero horrorhero"><div class="stage"><video class="art" src="themes/horror/hero.mp4" poster="themes/horror/hero.webp" autoplay muted loop playsinline></video></div><div class="shade"></div>
+      <div class="in"><img class="logo-art" src="themes/horror/logo-ff.webp" alt="Fatal Frame II: Crimson Butterfly Remake"><p>${esc(g.desc)}</p></div></div>`;
+  // trailers closing the page in place of the picks; each loads and runs only while in view
+  const SHOWS = [['show', 'logo-mle', 'Fatal Frame: Mask of the Lunar Eclipse'], ['show2', 'logo-mbw', 'Fatal Frame: Maiden of Black Water'], ['show3', 'logo-shf', 'Silent Hill f']];
+  const horrorShow = () => SHOWS.map(([v, logo, name]) => `<div class="hero show horrorshow"><div class="stage"><video class="art seeplay" src="themes/horror/${v}.mp4" poster="themes/horror/${v}.webp" preload="none" muted loop playsinline></video></div><div class="shade"></div>
+      <div class="in"><img class="logo-art" src="themes/horror/${logo}.webp" alt="${name}"></div></div>`).join('');
+  const inView = new IntersectionObserver((list) => { for (const e of list) { if (e.isIntersecting) { e.target.muted = true; e.target.play().catch(() => {}); } else e.target.pause(); } });
+  new MutationObserver(() => { for (const v of document.querySelectorAll('#main video.seeplay:not([data-seen])')) { v.dataset.seen = '1'; inView.observe(v); } }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('themechange', () => { if (/^#?\/?$/.test(shown || '')) { setMain(homeHtml() + footer()); playVisible(); } });
 
   function homeHtml() {
     if (!games.length) return '<div class="page"><div class="empty">ยังไม่มีเกม — เปิดตัวแก้ไขเพื่อเพิ่มเกมแรก</div></div>';
     const f = games.find((g) => g.id === S.featured) || [...games].sort(byDate)[0];
     const doom = doomLook();
-    let h = `${doom ? doomHero(f) : spotlight(f, 'hv', 'แนะนำ')}<div class="after">${stats()}`;
+    let h = `${doom ? doomHero(f) : horrorLook() ? horrorHero(f) : spotlight(f, 'hv', 'แนะนำ')}<div class="after">${stats()}`;
     h += row('อัปเดตล่าสุด', [...games].sort(byDate).slice(0, 20));
     h += '<div class="sec-more" style="padding:0 16px"><a class="btn more-all" href="#/all">ดูเกมทั้งหมด ▸</a></div>';
     h += doom ? '<div class="doomshow"><img src="themes/doom/show.webp" alt="Scarlet Witch" loading="lazy"><i class="mist"></i></div>'
+      : horrorLook() ? horrorShow()
       : pick(S.showcase).map((g, i) => spotlight(g, 'sv' + i, 'น่าเล่น', 'show')).join('');
     return h + '</div>';
   }

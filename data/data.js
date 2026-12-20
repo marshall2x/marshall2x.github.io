@@ -81,9 +81,25 @@ window.SITE_DATA = {
     "title": "Marshall2x - Translator",
     "musicVolume": 15,
     "guideVoices": []
+   },
+   {
+    "id": "horror",
+    "name": "สยองขวัญ",
+    "look": "horror",
+    "guide": false,
+    "pageFrame": false,
+    "bgImage": "themes/horror/bg.webp",
+    "blur": 0,
+    "snow": 0,
+    "accent": "#e8e8e8",
+    "panel": "#262626",
+    "music": "media/horror-bgm.mp3",
+    "title": "Marshall2x - Translator",
+    "musicVolume": 15,
+    "guideVoices": []
    }
   ],
-  "defaultTheme": "doomdays",
+  "defaultTheme": "horror",
   "guide3": {
    "voices": [
     "media/kurumi-voice-1.mp3",
@@ -107,6 +123,23 @@ window.SITE_DATA = {
   "วิชวลโนเวล"
  ],
  "games": [
+  {
+   "id": "game-mxw8ai0f",
+   "title": "DreadOut 2 แปลภาษาไทย",
+   "categories": [
+    "แอ็กชัน",
+    "ต่อสู้"
+   ],
+   "status": "แปลครบแล้ว",
+   "progress": 100,
+   "updated": "2026-12-20",
+   "files": [],
+   "shots": [],
+   "previews": [],
+   "platform": "media/Steam_icon_logo-svg-mxepij3l.webp",
+   "coverRatio": "3:4",
+   "cover": "media/MV5BMWMzNmEzM2UtNGE0NS00NzYyLWI5YmItYjll-mxw8b45g.jpg"
+  },
   {
    "id": "game-mxoewyo1",
    "title": "Tokyo Ghoul: re Call to Exist",
